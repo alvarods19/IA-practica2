@@ -1,15 +1,1279 @@
 <?xml version="1.0"?>
-<rdf:RDF xmlns="http://www.semanticweb.org/ia/practica/"
-     xml:base="http://www.semanticweb.org/ia/practica/"
+<rdf:RDF xmlns="http://www.semanticweb.org/ia/practica#"
+     xml:base="http://www.semanticweb.org/ia/practica"
      xmlns:owl="http://www.w3.org/2002/07/owl#"
      xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
      xmlns:xml="http://www.w3.org/XML/1998/namespace"
      xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
      xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#">
-    <owl:Ontology rdf:about="http://www.semanticweb.org/ia/practica"/>
+    <owl:Ontology rdf:about="http://www.semanticweb.org/ia/practica">
+        <rdfs:comment>Ontologia para generar programas de ejercicio fisico para personas mayores de 65 anos con enfermedades cronicas (v1 del prototipo)</rdfs:comment>
+    </owl:Ontology>
+
+    <!--
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Object Properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+
+    <!-- http://www.semanticweb.org/ia/practica#padece -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/ia/practica#padece">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/ia/practica#Persona"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/ia/practica#Padecimiento"/>
+        <rdfs:comment>Enfermedades cronicas que tiene la persona, cada una con su gravedad</rdfs:comment>
+    </owl:ObjectProperty>
+    
+
+    <!-- http://www.semanticweb.org/ia/practica#enfermedad -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/ia/practica#enfermedad">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/ia/practica#Padecimiento"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/ia/practica#Enfermedad"/>
+        <rdfs:comment>Enfermedad a la que se refiere el padecimiento</rdfs:comment>
+    </owl:ObjectProperty>
+    
+
+    <!-- http://www.semanticweb.org/ia/practica#beneficia_a -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/ia/practica#beneficia_a">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/ia/practica#Objetivo"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/ia/practica#Enfermedad"/>
+        <rdfs:comment>Enfermedades a las que les conviene trabajar este objetivo</rdfs:comment>
+    </owl:ObjectProperty>
+    
+
+    <!-- http://www.semanticweb.org/ia/practica#trabaja_objetivo -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/ia/practica#trabaja_objetivo">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/ia/practica#Ejercicio"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/ia/practica#Objetivo"/>
+        <rdfs:comment>Capacidades fisicas que trabaja el ejercicio</rdfs:comment>
+    </owl:ObjectProperty>
+    
+
+    <!-- http://www.semanticweb.org/ia/practica#indicado_para -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/ia/practica#indicado_para">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/ia/practica#Ejercicio"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/ia/practica#Enfermedad"/>
+        <rdfs:comment>Enfermedades para las que el ejercicio esta especialmente recomendado</rdfs:comment>
+    </owl:ObjectProperty>
+    
+
+    <!-- http://www.semanticweb.org/ia/practica#contraindicado_para -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/ia/practica#contraindicado_para">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/ia/practica#Ejercicio"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/ia/practica#Enfermedad"/>
+        <rdfs:comment>Enfermedades con las que el ejercicio no se debe hacer</rdfs:comment>
+    </owl:ObjectProperty>
+    
+
+    <!-- http://www.semanticweb.org/ia/practica#para -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/ia/practica#para">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/ia/practica#Programa"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/ia/practica#Persona"/>
+        <rdfs:comment>Persona para la que se ha generado el programa</rdfs:comment>
+    </owl:ObjectProperty>
+    
+
+    <!-- http://www.semanticweb.org/ia/practica#sesiones -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/ia/practica#sesiones">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/ia/practica#Programa"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/ia/practica#Sesion"/>
+        <rdfs:comment>Sesiones semanales del programa</rdfs:comment>
+    </owl:ObjectProperty>
+    
+
+    <!-- http://www.semanticweb.org/ia/practica#ejercicios -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/ia/practica#ejercicios">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/ia/practica#Sesion"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/ia/practica#EjercicioPrescrito"/>
+        <rdfs:comment>Ejercicios que forman la sesion, con sus parametros</rdfs:comment>
+    </owl:ObjectProperty>
+    
+
+    <!-- http://www.semanticweb.org/ia/practica#ejercicio -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/ia/practica#ejercicio">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/ia/practica#EjercicioPrescrito"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/ia/practica#Ejercicio"/>
+        <rdfs:comment>Ejercicio del catalogo que se prescribe</rdfs:comment>
+    </owl:ObjectProperty>
+    
+
+    <!--
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Data properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+
+    <!-- http://www.semanticweb.org/ia/practica#nombre -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/ia/practica#nombre">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain>
+            <owl:Class>
+                <owl:unionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.semanticweb.org/ia/practica#Enfermedad"/>
+                    <rdf:Description rdf:about="http://www.semanticweb.org/ia/practica#Objetivo"/>
+                    <rdf:Description rdf:about="http://www.semanticweb.org/ia/practica#Ejercicio"/>
+                </owl:unionOf>
+            </owl:Class>
+        </rdfs:domain>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:comment>Nombre legible. En los objetivos las reglas los buscan por este nombre</rdfs:comment>
+    </owl:DatatypeProperty>
+    
+
+    <!-- http://www.semanticweb.org/ia/practica#edad -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/ia/practica#edad">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/ia/practica#Persona"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+        <rdfs:comment>Edad en anos (65 a 120)</rdfs:comment>
+    </owl:DatatypeProperty>
+    
+
+    <!-- http://www.semanticweb.org/ia/practica#altura_cm -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/ia/practica#altura_cm">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/ia/practica#Persona"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+        <rdfs:comment>Altura en centimetros</rdfs:comment>
+    </owl:DatatypeProperty>
+    
+
+    <!-- http://www.semanticweb.org/ia/practica#peso_kg -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/ia/practica#peso_kg">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/ia/practica#Persona"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#double"/>
+        <rdfs:comment>Peso en kilogramos</rdfs:comment>
+    </owl:DatatypeProperty>
+    
+
+    <!-- http://www.semanticweb.org/ia/practica#zonas_moviles -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/ia/practica#zonas_moviles">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/ia/practica#Persona"/>
+        <rdfs:range>
+            <rdfs:Datatype>
+                <owl:oneOf>
+                    <rdf:Description>
+                        <rdf:type rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#List"/>
+                        <rdf:first>tren_superior</rdf:first>
+                        <rdf:rest>
+                            <rdf:Description>
+                                <rdf:type rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#List"/>
+                                <rdf:first>tren_inferior</rdf:first>
+                                <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                            </rdf:Description>
+                        </rdf:rest>
+                    </rdf:Description>
+                </owl:oneOf>
+            </rdfs:Datatype>
+        </rdfs:range>
+        <rdfs:comment>Partes del cuerpo que la persona puede mover. Las dos = movilidad completa, ninguna = muy poca movilidad</rdfs:comment>
+    </owl:DatatypeProperty>
+    
+
+    <!-- http://www.semanticweb.org/ia/practica#nivel_de_forma -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/ia/practica#nivel_de_forma">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/ia/practica#Persona"/>
+        <rdfs:range>
+            <rdfs:Datatype>
+                <owl:oneOf>
+                    <rdf:Description>
+                        <rdf:type rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#List"/>
+                        <rdf:first>sedentario</rdf:first>
+                        <rdf:rest>
+                            <rdf:Description>
+                                <rdf:type rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#List"/>
+                                <rdf:first>moderado</rdf:first>
+                                <rdf:rest>
+                                    <rdf:Description>
+                                        <rdf:type rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#List"/>
+                                        <rdf:first>activo</rdf:first>
+                                        <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                                    </rdf:Description>
+                                </rdf:rest>
+                            </rdf:Description>
+                        </rdf:rest>
+                    </rdf:Description>
+                </owl:oneOf>
+            </rdfs:Datatype>
+        </rdfs:range>
+        <rdfs:comment>Nivel de actividad fisica habitual</rdfs:comment>
+    </owl:DatatypeProperty>
+    
+
+    <!-- http://www.semanticweb.org/ia/practica#nivel_borg -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/ia/practica#nivel_borg">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/ia/practica#Persona"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+        <rdfs:comment>Esfuerzo percibido en la escala Borg CR-10 (0 a 10) al caminar 10 minutos a paso normal</rdfs:comment>
+    </owl:DatatypeProperty>
+    
+
+    <!-- http://www.semanticweb.org/ia/practica#num_caidas -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/ia/practica#num_caidas">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/ia/practica#Persona"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+        <rdfs:comment>Numero de caidas en los ultimos 12 meses</rdfs:comment>
+    </owl:DatatypeProperty>
+    
+
+    <!-- http://www.semanticweb.org/ia/practica#gravedad -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/ia/practica#gravedad">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/ia/practica#Padecimiento"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+        <rdfs:comment>Gravedad: 0 controlada, 1 leve, 2 moderada, 3 grave</rdfs:comment>
+    </owl:DatatypeProperty>
+    
+
+    <!-- http://www.semanticweb.org/ia/practica#descripcion -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/ia/practica#descripcion">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/ia/practica#Ejercicio"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:comment>Explicacion de como se hace el ejercicio</rdfs:comment>
+    </owl:DatatypeProperty>
+    
+
+    <!-- http://www.semanticweb.org/ia/practica#fases_posibles -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/ia/practica#fases_posibles">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/ia/practica#Ejercicio"/>
+        <rdfs:range>
+            <rdfs:Datatype>
+                <owl:oneOf>
+                    <rdf:Description>
+                        <rdf:type rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#List"/>
+                        <rdf:first>calentamiento</rdf:first>
+                        <rdf:rest>
+                            <rdf:Description>
+                                <rdf:type rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#List"/>
+                                <rdf:first>principal</rdf:first>
+                                <rdf:rest>
+                                    <rdf:Description>
+                                        <rdf:type rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#List"/>
+                                        <rdf:first>estiramiento</rdf:first>
+                                        <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                                    </rdf:Description>
+                                </rdf:rest>
+                            </rdf:Description>
+                        </rdf:rest>
+                    </rdf:Description>
+                </owl:oneOf>
+            </rdfs:Datatype>
+        </rdfs:range>
+        <rdfs:comment>Fases de la sesion en las que se puede usar el ejercicio</rdfs:comment>
+    </owl:DatatypeProperty>
+    
+
+    <!-- http://www.semanticweb.org/ia/practica#intensidad -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/ia/practica#intensidad">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/ia/practica#Ejercicio"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+        <rdfs:comment>Intensidad del ejercicio: 0 baja, 1 media, 2 alta</rdfs:comment>
+    </owl:DatatypeProperty>
+    
+
+    <!-- http://www.semanticweb.org/ia/practica#duracion_base -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/ia/practica#duracion_base">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/ia/practica#Ejercicio"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+        <rdfs:comment>Duracion de un bloque del ejercicio, en minutos</rdfs:comment>
+    </owl:DatatypeProperty>
+    
+
+    <!-- http://www.semanticweb.org/ia/practica#repeticiones_base -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/ia/practica#repeticiones_base">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/ia/practica#Ejercicio"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+        <rdfs:comment>Repeticiones por serie; 0 significa que el ejercicio se hace por tiempo</rdfs:comment>
+    </owl:DatatypeProperty>
+    
+
+    <!-- http://www.semanticweb.org/ia/practica#zonas_requeridas -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/ia/practica#zonas_requeridas">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/ia/practica#Ejercicio"/>
+        <rdfs:range>
+            <rdfs:Datatype>
+                <owl:oneOf>
+                    <rdf:Description>
+                        <rdf:type rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#List"/>
+                        <rdf:first>tren_superior</rdf:first>
+                        <rdf:rest>
+                            <rdf:Description>
+                                <rdf:type rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#List"/>
+                                <rdf:first>tren_inferior</rdf:first>
+                                <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                            </rdf:Description>
+                        </rdf:rest>
+                    </rdf:Description>
+                </owl:oneOf>
+            </rdfs:Datatype>
+        </rdfs:range>
+        <rdfs:comment>Partes del cuerpo que hay que poder mover. Sin valores = vale con muy poca movilidad</rdfs:comment>
+    </owl:DatatypeProperty>
+    
+
+    <!-- http://www.semanticweb.org/ia/practica#posicion -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/ia/practica#posicion">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/ia/practica#Ejercicio"/>
+        <rdfs:range>
+            <rdfs:Datatype>
+                <owl:oneOf>
+                    <rdf:Description>
+                        <rdf:type rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#List"/>
+                        <rdf:first>sentado</rdf:first>
+                        <rdf:rest>
+                            <rdf:Description>
+                                <rdf:type rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#List"/>
+                                <rdf:first>apoyo_estable</rdf:first>
+                                <rdf:rest>
+                                    <rdf:Description>
+                                        <rdf:type rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#List"/>
+                                        <rdf:first>de_pie</rdf:first>
+                                        <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                                    </rdf:Description>
+                                </rdf:rest>
+                            </rdf:Description>
+                        </rdf:rest>
+                    </rdf:Description>
+                </owl:oneOf>
+            </rdfs:Datatype>
+        </rdfs:range>
+        <rdfs:comment>Posicion en la que se hace el ejercicio</rdfs:comment>
+    </owl:DatatypeProperty>
+    
+
+    <!-- http://www.semanticweb.org/ia/practica#impacto -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/ia/practica#impacto">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/ia/practica#Ejercicio"/>
+        <rdfs:range>
+            <rdfs:Datatype>
+                <owl:oneOf>
+                    <rdf:Description>
+                        <rdf:type rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#List"/>
+                        <rdf:first>nulo</rdf:first>
+                        <rdf:rest>
+                            <rdf:Description>
+                                <rdf:type rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#List"/>
+                                <rdf:first>bajo</rdf:first>
+                                <rdf:rest>
+                                    <rdf:Description>
+                                        <rdf:type rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#List"/>
+                                        <rdf:first>alto</rdf:first>
+                                        <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                                    </rdf:Description>
+                                </rdf:rest>
+                            </rdf:Description>
+                        </rdf:rest>
+                    </rdf:Description>
+                </owl:oneOf>
+            </rdfs:Datatype>
+        </rdfs:range>
+        <rdfs:comment>Impacto sobre las articulaciones</rdfs:comment>
+    </owl:DatatypeProperty>
+    
+
+    <!-- http://www.semanticweb.org/ia/practica#nivel -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/ia/practica#nivel">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/ia/practica#Programa"/>
+        <rdfs:range>
+            <rdfs:Datatype>
+                <owl:oneOf>
+                    <rdf:Description>
+                        <rdf:type rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#List"/>
+                        <rdf:first>inicial</rdf:first>
+                        <rdf:rest>
+                            <rdf:Description>
+                                <rdf:type rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#List"/>
+                                <rdf:first>mejora</rdf:first>
+                                <rdf:rest>
+                                    <rdf:Description>
+                                        <rdf:type rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#List"/>
+                                        <rdf:first>mantenimiento</rdf:first>
+                                        <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                                    </rdf:Description>
+                                </rdf:rest>
+                            </rdf:Description>
+                        </rdf:rest>
+                    </rdf:Description>
+                </owl:oneOf>
+            </rdfs:Datatype>
+        </rdfs:range>
+        <rdfs:comment>Etapa del programa</rdfs:comment>
+    </owl:DatatypeProperty>
+    
+
+    <!-- http://www.semanticweb.org/ia/practica#dias_por_semana -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/ia/practica#dias_por_semana">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/ia/practica#Programa"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+        <rdfs:comment>Dias de ejercicio a la semana (3 a 7)</rdfs:comment>
+    </owl:DatatypeProperty>
+    
+
+    <!-- http://www.semanticweb.org/ia/practica#duracion_sesion -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/ia/practica#duracion_sesion">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/ia/practica#Programa"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+        <rdfs:comment>Duracion objetivo de cada sesion, en minutos (30 a 90)</rdfs:comment>
+    </owl:DatatypeProperty>
+    
+
+    <!-- http://www.semanticweb.org/ia/practica#intensidad_maxima -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/ia/practica#intensidad_maxima">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/ia/practica#Programa"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+        <rdfs:comment>Intensidad maxima permitida en el programa (0 a 2)</rdfs:comment>
+    </owl:DatatypeProperty>
+    
+
+    <!-- http://www.semanticweb.org/ia/practica#dia_semana -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/ia/practica#dia_semana">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/ia/practica#Sesion"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+        <rdfs:comment>Dia de la semana: 0 lunes ... 6 domingo</rdfs:comment>
+    </owl:DatatypeProperty>
+    
+
+    <!-- http://www.semanticweb.org/ia/practica#duracion_total -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/ia/practica#duracion_total">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/ia/practica#Sesion"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+        <rdfs:comment>Suma de las duraciones de los ejercicios de la sesion, en minutos</rdfs:comment>
+    </owl:DatatypeProperty>
+    
+
+    <!-- http://www.semanticweb.org/ia/practica#fase -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/ia/practica#fase">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/ia/practica#EjercicioPrescrito"/>
+        <rdfs:range>
+            <rdfs:Datatype>
+                <owl:oneOf>
+                    <rdf:Description>
+                        <rdf:type rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#List"/>
+                        <rdf:first>calentamiento</rdf:first>
+                        <rdf:rest>
+                            <rdf:Description>
+                                <rdf:type rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#List"/>
+                                <rdf:first>principal</rdf:first>
+                                <rdf:rest>
+                                    <rdf:Description>
+                                        <rdf:type rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#List"/>
+                                        <rdf:first>estiramiento</rdf:first>
+                                        <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                                    </rdf:Description>
+                                </rdf:rest>
+                            </rdf:Description>
+                        </rdf:rest>
+                    </rdf:Description>
+                </owl:oneOf>
+            </rdfs:Datatype>
+        </rdfs:range>
+        <rdfs:comment>Fase de la sesion en la que se hace el ejercicio</rdfs:comment>
+    </owl:DatatypeProperty>
+    
+
+    <!-- http://www.semanticweb.org/ia/practica#duracion -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/ia/practica#duracion">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/ia/practica#EjercicioPrescrito"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+        <rdfs:comment>Duracion prescrita, en minutos</rdfs:comment>
+    </owl:DatatypeProperty>
+    
+
+    <!-- http://www.semanticweb.org/ia/practica#series -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/ia/practica#series">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/ia/practica#EjercicioPrescrito"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+        <rdfs:comment>Numero de series; 0 si el ejercicio es por tiempo</rdfs:comment>
+    </owl:DatatypeProperty>
+    
+
+    <!-- http://www.semanticweb.org/ia/practica#repeticiones -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/ia/practica#repeticiones">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/ia/practica#EjercicioPrescrito"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+        <rdfs:comment>Repeticiones por serie</rdfs:comment>
+    </owl:DatatypeProperty>
+    
+
+    <!--
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Classes
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+
+    <!-- http://www.semanticweb.org/ia/practica#Persona -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/ia/practica#Persona">
+        <rdfs:comment>Persona de 65 o mas anos que pide el programa</rdfs:comment>
+    </owl:Class>
+    
+
+    <!-- http://www.semanticweb.org/ia/practica#Enfermedad -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/ia/practica#Enfermedad">
+        <rdfs:comment>Enfermedad cronica que condiciona el ejercicio</rdfs:comment>
+    </owl:Class>
+    
+
+    <!-- http://www.semanticweb.org/ia/practica#Cardiorrespiratoria -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/ia/practica#Cardiorrespiratoria">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/ia/practica#Enfermedad"/>
+        <rdfs:comment>Grupo patologico de enfermedades del corazon, la circulacion o la respiracion (sirve para razonar por grupo)</rdfs:comment>
+    </owl:Class>
+    
+
+    <!-- http://www.semanticweb.org/ia/practica#Metabolica -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/ia/practica#Metabolica">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/ia/practica#Enfermedad"/>
+        <rdfs:comment>Grupo patologico de enfermedades metabolicas, como diabetes o colesterol (sirve para razonar por grupo)</rdfs:comment>
+    </owl:Class>
+    
+
+    <!-- http://www.semanticweb.org/ia/practica#Osteoarticular -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/ia/practica#Osteoarticular">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/ia/practica#Enfermedad"/>
+        <rdfs:comment>Grupo patologico de enfermedades de huesos, articulaciones o musculos (sirve para razonar por grupo)</rdfs:comment>
+    </owl:Class>
+    
+
+    <!-- http://www.semanticweb.org/ia/practica#Padecimiento -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/ia/practica#Padecimiento">
+        <rdfs:comment>Una enfermedad concreta que tiene una persona, con su gravedad</rdfs:comment>
+    </owl:Class>
+    
+
+    <!-- http://www.semanticweb.org/ia/practica#Objetivo -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/ia/practica#Objetivo">
+        <rdfs:comment>Capacidad fisica que trabaja un ejercicio</rdfs:comment>
+    </owl:Class>
+    
+
+    <!-- http://www.semanticweb.org/ia/practica#Ejercicio -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/ia/practica#Ejercicio">
+        <rdfs:comment>Ejercicio del catalogo, con sus propiedades intrinsecas</rdfs:comment>
+    </owl:Class>
+    
+
+    <!-- http://www.semanticweb.org/ia/practica#Programa -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/ia/practica#Programa">
+        <rdfs:comment>Programa semanal generado para una persona</rdfs:comment>
+    </owl:Class>
+    
+
+    <!-- http://www.semanticweb.org/ia/practica#Sesion -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/ia/practica#Sesion">
+        <rdfs:comment>Sesion de un dia de la semana</rdfs:comment>
+    </owl:Class>
+    
+
+    <!-- http://www.semanticweb.org/ia/practica#EjercicioPrescrito -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/ia/practica#EjercicioPrescrito">
+        <rdfs:comment>Un ejercicio del catalogo con los parametros para esta persona</rdfs:comment>
+    </owl:Class>
+    
+
+    <!--
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Individuals
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+
+    <!-- http://www.semanticweb.org/ia/practica#hipertension -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/ia/practica#hipertension">
+        <rdf:type rdf:resource="http://www.semanticweb.org/ia/practica#Cardiorrespiratoria"/>
+        <nombre>Hipertension arterial</nombre>
+    </owl:NamedIndividual>
+    
+
+    <!-- http://www.semanticweb.org/ia/practica#epoc -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/ia/practica#epoc">
+        <rdf:type rdf:resource="http://www.semanticweb.org/ia/practica#Cardiorrespiratoria"/>
+        <nombre>EPOC</nombre>
+    </owl:NamedIndividual>
+    
+
+    <!-- http://www.semanticweb.org/ia/practica#diabetes -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/ia/practica#diabetes">
+        <rdf:type rdf:resource="http://www.semanticweb.org/ia/practica#Metabolica"/>
+        <nombre>Diabetes tipo 2</nombre>
+    </owl:NamedIndividual>
+    
+
+    <!-- http://www.semanticweb.org/ia/practica#colesterol -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/ia/practica#colesterol">
+        <rdf:type rdf:resource="http://www.semanticweb.org/ia/practica#Metabolica"/>
+        <nombre>Colesterol alto</nombre>
+    </owl:NamedIndividual>
+    
+
+    <!-- http://www.semanticweb.org/ia/practica#osteoporosis -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/ia/practica#osteoporosis">
+        <rdf:type rdf:resource="http://www.semanticweb.org/ia/practica#Osteoarticular"/>
+        <nombre>Osteoporosis</nombre>
+    </owl:NamedIndividual>
+    
+
+    <!-- http://www.semanticweb.org/ia/practica#artrosis -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/ia/practica#artrosis">
+        <rdf:type rdf:resource="http://www.semanticweb.org/ia/practica#Osteoarticular"/>
+        <nombre>Artrosis (rodilla o cadera)</nombre>
+    </owl:NamedIndividual>
+    
+
+    <!-- http://www.semanticweb.org/ia/practica#lumbalgia -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/ia/practica#lumbalgia">
+        <rdf:type rdf:resource="http://www.semanticweb.org/ia/practica#Osteoarticular"/>
+        <nombre>Dolor lumbar cronico</nombre>
+    </owl:NamedIndividual>
+    
+
+    <!-- http://www.semanticweb.org/ia/practica#obj_resistencia -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/ia/practica#obj_resistencia">
+        <rdf:type rdf:resource="http://www.semanticweb.org/ia/practica#Objetivo"/>
+        <nombre>resistencia</nombre>
+        <beneficia_a rdf:resource="http://www.semanticweb.org/ia/practica#hipertension"/>
+        <beneficia_a rdf:resource="http://www.semanticweb.org/ia/practica#epoc"/>
+        <beneficia_a rdf:resource="http://www.semanticweb.org/ia/practica#diabetes"/>
+        <beneficia_a rdf:resource="http://www.semanticweb.org/ia/practica#colesterol"/>
+    </owl:NamedIndividual>
+    
+
+    <!-- http://www.semanticweb.org/ia/practica#obj_fortalecimiento -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/ia/practica#obj_fortalecimiento">
+        <rdf:type rdf:resource="http://www.semanticweb.org/ia/practica#Objetivo"/>
+        <nombre>fortalecimiento_muscular</nombre>
+        <beneficia_a rdf:resource="http://www.semanticweb.org/ia/practica#osteoporosis"/>
+        <beneficia_a rdf:resource="http://www.semanticweb.org/ia/practica#artrosis"/>
+        <beneficia_a rdf:resource="http://www.semanticweb.org/ia/practica#lumbalgia"/>
+    </owl:NamedIndividual>
+    
+
+    <!-- http://www.semanticweb.org/ia/practica#obj_equilibrio -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/ia/practica#obj_equilibrio">
+        <rdf:type rdf:resource="http://www.semanticweb.org/ia/practica#Objetivo"/>
+        <nombre>equilibrio</nombre>
+        <beneficia_a rdf:resource="http://www.semanticweb.org/ia/practica#osteoporosis"/>
+    </owl:NamedIndividual>
+    
+
+    <!-- http://www.semanticweb.org/ia/practica#obj_flexibilidad -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/ia/practica#obj_flexibilidad">
+        <rdf:type rdf:resource="http://www.semanticweb.org/ia/practica#Objetivo"/>
+        <nombre>flexibilidad</nombre>
+        <beneficia_a rdf:resource="http://www.semanticweb.org/ia/practica#osteoporosis"/>
+        <beneficia_a rdf:resource="http://www.semanticweb.org/ia/practica#artrosis"/>
+        <beneficia_a rdf:resource="http://www.semanticweb.org/ia/practica#lumbalgia"/>
+    </owl:NamedIndividual>
+    
+
+    <!-- http://www.semanticweb.org/ia/practica#ej_movilidad_sentado -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/ia/practica#ej_movilidad_sentado">
+        <rdf:type rdf:resource="http://www.semanticweb.org/ia/practica#Ejercicio"/>
+        <nombre>Movilidad articular sentado</nombre>
+        <descripcion>Circulos lentos de cuello, hombros, munecas y tobillos sentado en una silla</descripcion>
+        <fases_posibles>calentamiento</fases_posibles>
+        <intensidad rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</intensidad>
+        <duracion_base rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">5</duracion_base>
+        <posicion>sentado</posicion>
+        <impacto>nulo</impacto>
+        <trabaja_objetivo rdf:resource="http://www.semanticweb.org/ia/practica#obj_flexibilidad"/>
+        <indicado_para rdf:resource="http://www.semanticweb.org/ia/practica#artrosis"/>
+    </owl:NamedIndividual>
+    
+
+    <!-- http://www.semanticweb.org/ia/practica#ej_respiracion -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/ia/practica#ej_respiracion">
+        <rdf:type rdf:resource="http://www.semanticweb.org/ia/practica#Ejercicio"/>
+        <nombre>Respiracion diafragmatica</nombre>
+        <descripcion>Inspirar por la nariz hinchando el abdomen y espirar lento por la boca</descripcion>
+        <fases_posibles>calentamiento</fases_posibles>
+        <fases_posibles>estiramiento</fases_posibles>
+        <intensidad rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</intensidad>
+        <duracion_base rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</duracion_base>
+        <posicion>sentado</posicion>
+        <impacto>nulo</impacto>
+        <trabaja_objetivo rdf:resource="http://www.semanticweb.org/ia/practica#obj_resistencia"/>
+        <indicado_para rdf:resource="http://www.semanticweb.org/ia/practica#epoc"/>
+        <indicado_para rdf:resource="http://www.semanticweb.org/ia/practica#hipertension"/>
+    </owl:NamedIndividual>
+    
+
+    <!-- http://www.semanticweb.org/ia/practica#ej_brazos_sentado -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/ia/practica#ej_brazos_sentado">
+        <rdf:type rdf:resource="http://www.semanticweb.org/ia/practica#Ejercicio"/>
+        <nombre>Circulos de brazos sentado</nombre>
+        <descripcion>Circulos amplios con los brazos hacia delante y hacia atras</descripcion>
+        <fases_posibles>calentamiento</fases_posibles>
+        <intensidad rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</intensidad>
+        <duracion_base rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">4</duracion_base>
+        <zonas_requeridas>tren_superior</zonas_requeridas>
+        <posicion>sentado</posicion>
+        <impacto>nulo</impacto>
+        <trabaja_objetivo rdf:resource="http://www.semanticweb.org/ia/practica#obj_flexibilidad"/>
+    </owl:NamedIndividual>
+    
+
+    <!-- http://www.semanticweb.org/ia/practica#ej_marcha_sitio -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/ia/practica#ej_marcha_sitio">
+        <rdf:type rdf:resource="http://www.semanticweb.org/ia/practica#Ejercicio"/>
+        <nombre>Marcha en el sitio con apoyo</nombre>
+        <descripcion>Levantar las rodillas alternativamente, con una mano en el respaldo de una silla</descripcion>
+        <fases_posibles>calentamiento</fases_posibles>
+        <intensidad rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</intensidad>
+        <duracion_base rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">5</duracion_base>
+        <zonas_requeridas>tren_inferior</zonas_requeridas>
+        <posicion>apoyo_estable</posicion>
+        <impacto>bajo</impacto>
+        <trabaja_objetivo rdf:resource="http://www.semanticweb.org/ia/practica#obj_resistencia"/>
+        <trabaja_objetivo rdf:resource="http://www.semanticweb.org/ia/practica#obj_equilibrio"/>
+    </owl:NamedIndividual>
+    
+
+    <!-- http://www.semanticweb.org/ia/practica#ej_caminar_suave -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/ia/practica#ej_caminar_suave">
+        <rdf:type rdf:resource="http://www.semanticweb.org/ia/practica#Ejercicio"/>
+        <nombre>Caminar a ritmo suave</nombre>
+        <descripcion>Caminar a un ritmo que permita hablar sin esfuerzo</descripcion>
+        <fases_posibles>calentamiento</fases_posibles>
+        <fases_posibles>principal</fases_posibles>
+        <intensidad rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</intensidad>
+        <duracion_base rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">10</duracion_base>
+        <zonas_requeridas>tren_inferior</zonas_requeridas>
+        <posicion>de_pie</posicion>
+        <impacto>bajo</impacto>
+        <trabaja_objetivo rdf:resource="http://www.semanticweb.org/ia/practica#obj_resistencia"/>
+        <indicado_para rdf:resource="http://www.semanticweb.org/ia/practica#hipertension"/>
+        <indicado_para rdf:resource="http://www.semanticweb.org/ia/practica#diabetes"/>
+        <indicado_para rdf:resource="http://www.semanticweb.org/ia/practica#colesterol"/>
+    </owl:NamedIndividual>
+    
+
+    <!-- http://www.semanticweb.org/ia/practica#ej_pedaleo_sentado -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/ia/practica#ej_pedaleo_sentado">
+        <rdf:type rdf:resource="http://www.semanticweb.org/ia/practica#Ejercicio"/>
+        <nombre>Pedaleo sentado</nombre>
+        <descripcion>Sentado, mover las piernas como si se pedaleara, sin resistencia</descripcion>
+        <fases_posibles>calentamiento</fases_posibles>
+        <fases_posibles>principal</fases_posibles>
+        <intensidad rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</intensidad>
+        <duracion_base rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">8</duracion_base>
+        <zonas_requeridas>tren_inferior</zonas_requeridas>
+        <posicion>sentado</posicion>
+        <impacto>nulo</impacto>
+        <trabaja_objetivo rdf:resource="http://www.semanticweb.org/ia/practica#obj_resistencia"/>
+        <indicado_para rdf:resource="http://www.semanticweb.org/ia/practica#artrosis"/>
+        <indicado_para rdf:resource="http://www.semanticweb.org/ia/practica#diabetes"/>
+    </owl:NamedIndividual>
+    
+
+    <!-- http://www.semanticweb.org/ia/practica#ej_caminar_ligero -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/ia/practica#ej_caminar_ligero">
+        <rdf:type rdf:resource="http://www.semanticweb.org/ia/practica#Ejercicio"/>
+        <nombre>Caminar a paso ligero</nombre>
+        <descripcion>Caminar a un ritmo que cueste algo hablar (Borg 4-5)</descripcion>
+        <fases_posibles>principal</fases_posibles>
+        <intensidad rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</intensidad>
+        <duracion_base rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">15</duracion_base>
+        <zonas_requeridas>tren_inferior</zonas_requeridas>
+        <posicion>de_pie</posicion>
+        <impacto>bajo</impacto>
+        <trabaja_objetivo rdf:resource="http://www.semanticweb.org/ia/practica#obj_resistencia"/>
+        <indicado_para rdf:resource="http://www.semanticweb.org/ia/practica#hipertension"/>
+        <indicado_para rdf:resource="http://www.semanticweb.org/ia/practica#diabetes"/>
+        <indicado_para rdf:resource="http://www.semanticweb.org/ia/practica#colesterol"/>
+        <indicado_para rdf:resource="http://www.semanticweb.org/ia/practica#osteoporosis"/>
+    </owl:NamedIndividual>
+    
+
+    <!-- http://www.semanticweb.org/ia/practica#ej_bici_estatica -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/ia/practica#ej_bici_estatica">
+        <rdf:type rdf:resource="http://www.semanticweb.org/ia/practica#Ejercicio"/>
+        <nombre>Bicicleta estatica</nombre>
+        <descripcion>Pedalear con resistencia suave a ritmo constante</descripcion>
+        <fases_posibles>principal</fases_posibles>
+        <intensidad rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</intensidad>
+        <duracion_base rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">15</duracion_base>
+        <zonas_requeridas>tren_inferior</zonas_requeridas>
+        <posicion>sentado</posicion>
+        <impacto>nulo</impacto>
+        <trabaja_objetivo rdf:resource="http://www.semanticweb.org/ia/practica#obj_resistencia"/>
+        <indicado_para rdf:resource="http://www.semanticweb.org/ia/practica#artrosis"/>
+        <indicado_para rdf:resource="http://www.semanticweb.org/ia/practica#diabetes"/>
+        <indicado_para rdf:resource="http://www.semanticweb.org/ia/practica#hipertension"/>
+    </owl:NamedIndividual>
+    
+
+    <!-- http://www.semanticweb.org/ia/practica#ej_aerobic_brazos -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/ia/practica#ej_aerobic_brazos">
+        <rdf:type rdf:resource="http://www.semanticweb.org/ia/practica#Ejercicio"/>
+        <nombre>Aerobic de brazos sentado</nombre>
+        <descripcion>Golpes al aire y elevaciones de brazos alternas a ritmo continuo</descripcion>
+        <fases_posibles>principal</fases_posibles>
+        <intensidad rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</intensidad>
+        <duracion_base rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">10</duracion_base>
+        <zonas_requeridas>tren_superior</zonas_requeridas>
+        <posicion>sentado</posicion>
+        <impacto>nulo</impacto>
+        <trabaja_objetivo rdf:resource="http://www.semanticweb.org/ia/practica#obj_resistencia"/>
+        <indicado_para rdf:resource="http://www.semanticweb.org/ia/practica#hipertension"/>
+        <indicado_para rdf:resource="http://www.semanticweb.org/ia/practica#diabetes"/>
+    </owl:NamedIndividual>
+    
+
+    <!-- http://www.semanticweb.org/ia/practica#ej_trote_suave -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/ia/practica#ej_trote_suave">
+        <rdf:type rdf:resource="http://www.semanticweb.org/ia/practica#Ejercicio"/>
+        <nombre>Trote suave</nombre>
+        <descripcion>Trote lento en terreno llano</descripcion>
+        <fases_posibles>principal</fases_posibles>
+        <intensidad rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</intensidad>
+        <duracion_base rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">15</duracion_base>
+        <zonas_requeridas>tren_inferior</zonas_requeridas>
+        <posicion>de_pie</posicion>
+        <impacto>alto</impacto>
+        <trabaja_objetivo rdf:resource="http://www.semanticweb.org/ia/practica#obj_resistencia"/>
+        <contraindicado_para rdf:resource="http://www.semanticweb.org/ia/practica#osteoporosis"/>
+        <contraindicado_para rdf:resource="http://www.semanticweb.org/ia/practica#artrosis"/>
+    </owl:NamedIndividual>
+    
+
+    <!-- http://www.semanticweb.org/ia/practica#ej_sentarse_levantarse -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/ia/practica#ej_sentarse_levantarse">
+        <rdf:type rdf:resource="http://www.semanticweb.org/ia/practica#Ejercicio"/>
+        <nombre>Sentarse y levantarse de la silla</nombre>
+        <descripcion>Levantarse de una silla sin usar los brazos (o con ellos si hace falta) y volver a sentarse despacio</descripcion>
+        <fases_posibles>principal</fases_posibles>
+        <intensidad rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</intensidad>
+        <duracion_base rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">6</duracion_base>
+        <repeticiones_base rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">10</repeticiones_base>
+        <zonas_requeridas>tren_inferior</zonas_requeridas>
+        <posicion>apoyo_estable</posicion>
+        <impacto>nulo</impacto>
+        <trabaja_objetivo rdf:resource="http://www.semanticweb.org/ia/practica#obj_fortalecimiento"/>
+        <trabaja_objetivo rdf:resource="http://www.semanticweb.org/ia/practica#obj_equilibrio"/>
+        <indicado_para rdf:resource="http://www.semanticweb.org/ia/practica#osteoporosis"/>
+        <indicado_para rdf:resource="http://www.semanticweb.org/ia/practica#diabetes"/>
+    </owl:NamedIndividual>
+    
+
+    <!-- http://www.semanticweb.org/ia/practica#ej_puntillas -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/ia/practica#ej_puntillas">
+        <rdf:type rdf:resource="http://www.semanticweb.org/ia/practica#Ejercicio"/>
+        <nombre>Elevacion de talones con apoyo</nombre>
+        <descripcion>De pie agarrado al respaldo de una silla, subir a puntillas y bajar despacio</descripcion>
+        <fases_posibles>principal</fases_posibles>
+        <intensidad rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</intensidad>
+        <duracion_base rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">5</duracion_base>
+        <repeticiones_base rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">12</repeticiones_base>
+        <zonas_requeridas>tren_inferior</zonas_requeridas>
+        <posicion>apoyo_estable</posicion>
+        <impacto>nulo</impacto>
+        <trabaja_objetivo rdf:resource="http://www.semanticweb.org/ia/practica#obj_fortalecimiento"/>
+        <trabaja_objetivo rdf:resource="http://www.semanticweb.org/ia/practica#obj_equilibrio"/>
+        <indicado_para rdf:resource="http://www.semanticweb.org/ia/practica#osteoporosis"/>
+    </owl:NamedIndividual>
+    
+
+    <!-- http://www.semanticweb.org/ia/practica#ej_extension_rodilla -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/ia/practica#ej_extension_rodilla">
+        <rdf:type rdf:resource="http://www.semanticweb.org/ia/practica#Ejercicio"/>
+        <nombre>Extension de rodilla sentado</nombre>
+        <descripcion>Sentado, estirar una pierna hasta dejarla recta, mantener 2 s y bajar</descripcion>
+        <fases_posibles>principal</fases_posibles>
+        <intensidad rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</intensidad>
+        <duracion_base rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">6</duracion_base>
+        <repeticiones_base rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">10</repeticiones_base>
+        <zonas_requeridas>tren_inferior</zonas_requeridas>
+        <posicion>sentado</posicion>
+        <impacto>nulo</impacto>
+        <trabaja_objetivo rdf:resource="http://www.semanticweb.org/ia/practica#obj_fortalecimiento"/>
+        <indicado_para rdf:resource="http://www.semanticweb.org/ia/practica#artrosis"/>
+    </owl:NamedIndividual>
+    
+
+    <!-- http://www.semanticweb.org/ia/practica#ej_remo_banda -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/ia/practica#ej_remo_banda">
+        <rdf:type rdf:resource="http://www.semanticweb.org/ia/practica#Ejercicio"/>
+        <nombre>Remo con banda elastica sentado</nombre>
+        <descripcion>Tirar de una banda elastica hacia el pecho juntando las escapulas</descripcion>
+        <fases_posibles>principal</fases_posibles>
+        <intensidad rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</intensidad>
+        <duracion_base rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">6</duracion_base>
+        <repeticiones_base rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">12</repeticiones_base>
+        <zonas_requeridas>tren_superior</zonas_requeridas>
+        <posicion>sentado</posicion>
+        <impacto>nulo</impacto>
+        <trabaja_objetivo rdf:resource="http://www.semanticweb.org/ia/practica#obj_fortalecimiento"/>
+        <indicado_para rdf:resource="http://www.semanticweb.org/ia/practica#osteoporosis"/>
+        <indicado_para rdf:resource="http://www.semanticweb.org/ia/practica#lumbalgia"/>
+    </owl:NamedIndividual>
+    
+
+    <!-- http://www.semanticweb.org/ia/practica#ej_flexion_pared -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/ia/practica#ej_flexion_pared">
+        <rdf:type rdf:resource="http://www.semanticweb.org/ia/practica#Ejercicio"/>
+        <nombre>Flexiones contra la pared</nombre>
+        <descripcion>De pie frente a la pared, flexionar los codos acercando el pecho y empujar</descripcion>
+        <fases_posibles>principal</fases_posibles>
+        <intensidad rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</intensidad>
+        <duracion_base rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">6</duracion_base>
+        <repeticiones_base rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">10</repeticiones_base>
+        <zonas_requeridas>tren_superior</zonas_requeridas>
+        <zonas_requeridas>tren_inferior</zonas_requeridas>
+        <posicion>de_pie</posicion>
+        <impacto>nulo</impacto>
+        <trabaja_objetivo rdf:resource="http://www.semanticweb.org/ia/practica#obj_fortalecimiento"/>
+    </owl:NamedIndividual>
+    
+
+    <!-- http://www.semanticweb.org/ia/practica#ej_press_hombros -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/ia/practica#ej_press_hombros">
+        <rdf:type rdf:resource="http://www.semanticweb.org/ia/practica#Ejercicio"/>
+        <nombre>Press de hombros con mancuernas ligeras</nombre>
+        <descripcion>Sentado, subir dos mancuernas ligeras por encima de la cabeza</descripcion>
+        <fases_posibles>principal</fases_posibles>
+        <intensidad rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</intensidad>
+        <duracion_base rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">6</duracion_base>
+        <repeticiones_base rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">12</repeticiones_base>
+        <zonas_requeridas>tren_superior</zonas_requeridas>
+        <posicion>sentado</posicion>
+        <impacto>nulo</impacto>
+        <trabaja_objetivo rdf:resource="http://www.semanticweb.org/ia/practica#obj_fortalecimiento"/>
+        <contraindicado_para rdf:resource="http://www.semanticweb.org/ia/practica#hipertension"/>
+    </owl:NamedIndividual>
+    
+
+    <!-- http://www.semanticweb.org/ia/practica#ej_sentadilla_peso -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/ia/practica#ej_sentadilla_peso">
+        <rdf:type rdf:resource="http://www.semanticweb.org/ia/practica#Ejercicio"/>
+        <nombre>Sentadilla con peso</nombre>
+        <descripcion>Sentadilla con mancuernas en las manos</descripcion>
+        <fases_posibles>principal</fases_posibles>
+        <intensidad rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</intensidad>
+        <duracion_base rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">8</duracion_base>
+        <repeticiones_base rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">12</repeticiones_base>
+        <zonas_requeridas>tren_superior</zonas_requeridas>
+        <zonas_requeridas>tren_inferior</zonas_requeridas>
+        <posicion>de_pie</posicion>
+        <impacto>bajo</impacto>
+        <trabaja_objetivo rdf:resource="http://www.semanticweb.org/ia/practica#obj_fortalecimiento"/>
+        <contraindicado_para rdf:resource="http://www.semanticweb.org/ia/practica#osteoporosis"/>
+        <contraindicado_para rdf:resource="http://www.semanticweb.org/ia/practica#artrosis"/>
+    </owl:NamedIndividual>
+    
+
+    <!-- http://www.semanticweb.org/ia/practica#ej_step -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/ia/practica#ej_step">
+        <rdf:type rdf:resource="http://www.semanticweb.org/ia/practica#Ejercicio"/>
+        <nombre>Subir y bajar un escalon</nombre>
+        <descripcion>Subir y bajar un escalon de 15-20 cm alternando la pierna</descripcion>
+        <fases_posibles>principal</fases_posibles>
+        <intensidad rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</intensidad>
+        <duracion_base rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">10</duracion_base>
+        <zonas_requeridas>tren_inferior</zonas_requeridas>
+        <posicion>de_pie</posicion>
+        <impacto>alto</impacto>
+        <trabaja_objetivo rdf:resource="http://www.semanticweb.org/ia/practica#obj_resistencia"/>
+        <trabaja_objetivo rdf:resource="http://www.semanticweb.org/ia/practica#obj_fortalecimiento"/>
+        <contraindicado_para rdf:resource="http://www.semanticweb.org/ia/practica#osteoporosis"/>
+        <contraindicado_para rdf:resource="http://www.semanticweb.org/ia/practica#artrosis"/>
+    </owl:NamedIndividual>
+    
+
+    <!-- http://www.semanticweb.org/ia/practica#ej_apoyo_unipodal -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/ia/practica#ej_apoyo_unipodal">
+        <rdf:type rdf:resource="http://www.semanticweb.org/ia/practica#Ejercicio"/>
+        <nombre>Apoyo sobre una pierna con apoyo</nombre>
+        <descripcion>Agarrado a una silla, levantar un pie y mantener 10 s; cambiar de pierna</descripcion>
+        <fases_posibles>principal</fases_posibles>
+        <intensidad rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</intensidad>
+        <duracion_base rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">5</duracion_base>
+        <zonas_requeridas>tren_inferior</zonas_requeridas>
+        <posicion>apoyo_estable</posicion>
+        <impacto>nulo</impacto>
+        <trabaja_objetivo rdf:resource="http://www.semanticweb.org/ia/practica#obj_equilibrio"/>
+        <indicado_para rdf:resource="http://www.semanticweb.org/ia/practica#osteoporosis"/>
+    </owl:NamedIndividual>
+    
+
+    <!-- http://www.semanticweb.org/ia/practica#ej_transferencia_peso -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/ia/practica#ej_transferencia_peso">
+        <rdf:type rdf:resource="http://www.semanticweb.org/ia/practica#Ejercicio"/>
+        <nombre>Transferencia de peso con apoyo</nombre>
+        <descripcion>Con las manos en una silla, pasar el peso de una pierna a otra y de delante atras</descripcion>
+        <fases_posibles>principal</fases_posibles>
+        <intensidad rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</intensidad>
+        <duracion_base rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">5</duracion_base>
+        <zonas_requeridas>tren_inferior</zonas_requeridas>
+        <posicion>apoyo_estable</posicion>
+        <impacto>nulo</impacto>
+        <trabaja_objetivo rdf:resource="http://www.semanticweb.org/ia/practica#obj_equilibrio"/>
+    </owl:NamedIndividual>
+    
+
+    <!-- http://www.semanticweb.org/ia/practica#ej_alcances_sentado -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/ia/practica#ej_alcances_sentado">
+        <rdf:type rdf:resource="http://www.semanticweb.org/ia/practica#Ejercicio"/>
+        <nombre>Alcances sentado</nombre>
+        <descripcion>Sentado sin apoyar la espalda, alcanzar objetos a los lados y al frente</descripcion>
+        <fases_posibles>principal</fases_posibles>
+        <intensidad rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</intensidad>
+        <duracion_base rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">5</duracion_base>
+        <zonas_requeridas>tren_superior</zonas_requeridas>
+        <posicion>sentado</posicion>
+        <impacto>nulo</impacto>
+        <trabaja_objetivo rdf:resource="http://www.semanticweb.org/ia/practica#obj_equilibrio"/>
+        <indicado_para rdf:resource="http://www.semanticweb.org/ia/practica#lumbalgia"/>
+    </owl:NamedIndividual>
+    
+
+    <!-- http://www.semanticweb.org/ia/practica#ej_talon_punta -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/ia/practica#ej_talon_punta">
+        <rdf:type rdf:resource="http://www.semanticweb.org/ia/practica#Ejercicio"/>
+        <nombre>Caminar talon-punta</nombre>
+        <descripcion>Caminar en linea recta poniendo el talon justo delante de la punta del otro pie</descripcion>
+        <fases_posibles>principal</fases_posibles>
+        <intensidad rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</intensidad>
+        <duracion_base rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">5</duracion_base>
+        <zonas_requeridas>tren_inferior</zonas_requeridas>
+        <posicion>de_pie</posicion>
+        <impacto>bajo</impacto>
+        <trabaja_objetivo rdf:resource="http://www.semanticweb.org/ia/practica#obj_equilibrio"/>
+        <indicado_para rdf:resource="http://www.semanticweb.org/ia/practica#osteoporosis"/>
+    </owl:NamedIndividual>
+    
+
+    <!-- http://www.semanticweb.org/ia/practica#ej_taichi -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/ia/practica#ej_taichi">
+        <rdf:type rdf:resource="http://www.semanticweb.org/ia/practica#Ejercicio"/>
+        <nombre>Tai chi adaptado</nombre>
+        <descripcion>Secuencia lenta de movimientos de tai chi</descripcion>
+        <fases_posibles>principal</fases_posibles>
+        <intensidad rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</intensidad>
+        <duracion_base rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">15</duracion_base>
+        <zonas_requeridas>tren_superior</zonas_requeridas>
+        <zonas_requeridas>tren_inferior</zonas_requeridas>
+        <posicion>de_pie</posicion>
+        <impacto>nulo</impacto>
+        <trabaja_objetivo rdf:resource="http://www.semanticweb.org/ia/practica#obj_equilibrio"/>
+        <trabaja_objetivo rdf:resource="http://www.semanticweb.org/ia/practica#obj_flexibilidad"/>
+        <indicado_para rdf:resource="http://www.semanticweb.org/ia/practica#osteoporosis"/>
+        <indicado_para rdf:resource="http://www.semanticweb.org/ia/practica#artrosis"/>
+        <indicado_para rdf:resource="http://www.semanticweb.org/ia/practica#hipertension"/>
+    </owl:NamedIndividual>
+    
+
+    <!-- http://www.semanticweb.org/ia/practica#ej_est_isquios -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/ia/practica#ej_est_isquios">
+        <rdf:type rdf:resource="http://www.semanticweb.org/ia/practica#Ejercicio"/>
+        <nombre>Estiramiento de isquiotibiales sentado</nombre>
+        <descripcion>Sentado en el borde de la silla con una pierna estirada, inclinarse un poco hacia delante</descripcion>
+        <fases_posibles>estiramiento</fases_posibles>
+        <intensidad rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</intensidad>
+        <duracion_base rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</duracion_base>
+        <zonas_requeridas>tren_inferior</zonas_requeridas>
+        <posicion>sentado</posicion>
+        <impacto>nulo</impacto>
+        <trabaja_objetivo rdf:resource="http://www.semanticweb.org/ia/practica#obj_flexibilidad"/>
+        <indicado_para rdf:resource="http://www.semanticweb.org/ia/practica#artrosis"/>
+        <indicado_para rdf:resource="http://www.semanticweb.org/ia/practica#lumbalgia"/>
+    </owl:NamedIndividual>
+    
+
+    <!-- http://www.semanticweb.org/ia/practica#ej_est_pectoral -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/ia/practica#ej_est_pectoral">
+        <rdf:type rdf:resource="http://www.semanticweb.org/ia/practica#Ejercicio"/>
+        <nombre>Estiramiento de pecho y hombros</nombre>
+        <descripcion>Entrelazar las manos detras de la espalda y abrir el pecho</descripcion>
+        <fases_posibles>estiramiento</fases_posibles>
+        <intensidad rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</intensidad>
+        <duracion_base rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</duracion_base>
+        <zonas_requeridas>tren_superior</zonas_requeridas>
+        <posicion>sentado</posicion>
+        <impacto>nulo</impacto>
+        <trabaja_objetivo rdf:resource="http://www.semanticweb.org/ia/practica#obj_flexibilidad"/>
+    </owl:NamedIndividual>
+    
+
+    <!-- http://www.semanticweb.org/ia/practica#ej_est_gemelos -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/ia/practica#ej_est_gemelos">
+        <rdf:type rdf:resource="http://www.semanticweb.org/ia/practica#Ejercicio"/>
+        <nombre>Estiramiento de gemelos en la pared</nombre>
+        <descripcion>Manos en la pared, una pierna atras con el talon en el suelo</descripcion>
+        <fases_posibles>estiramiento</fases_posibles>
+        <intensidad rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</intensidad>
+        <duracion_base rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</duracion_base>
+        <zonas_requeridas>tren_inferior</zonas_requeridas>
+        <posicion>apoyo_estable</posicion>
+        <impacto>nulo</impacto>
+        <trabaja_objetivo rdf:resource="http://www.semanticweb.org/ia/practica#obj_flexibilidad"/>
+    </owl:NamedIndividual>
+    
+
+    <!-- http://www.semanticweb.org/ia/practica#ej_est_cuello -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/ia/practica#ej_est_cuello">
+        <rdf:type rdf:resource="http://www.semanticweb.org/ia/practica#Ejercicio"/>
+        <nombre>Estiramiento suave de cuello</nombre>
+        <descripcion>Inclinar la cabeza hacia cada hombro y mantener 15 s</descripcion>
+        <fases_posibles>estiramiento</fases_posibles>
+        <intensidad rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</intensidad>
+        <duracion_base rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</duracion_base>
+        <posicion>sentado</posicion>
+        <impacto>nulo</impacto>
+        <trabaja_objetivo rdf:resource="http://www.semanticweb.org/ia/practica#obj_flexibilidad"/>
+    </owl:NamedIndividual>
+    
+
+    <!-- http://www.semanticweb.org/ia/practica#ej_rotacion_tronco -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/ia/practica#ej_rotacion_tronco">
+        <rdf:type rdf:resource="http://www.semanticweb.org/ia/practica#Ejercicio"/>
+        <nombre>Rotacion de tronco sentado</nombre>
+        <descripcion>Sentado, girar el tronco hacia un lado ayudandose del respaldo</descripcion>
+        <fases_posibles>estiramiento</fases_posibles>
+        <intensidad rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</intensidad>
+        <duracion_base rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</duracion_base>
+        <zonas_requeridas>tren_superior</zonas_requeridas>
+        <posicion>sentado</posicion>
+        <impacto>nulo</impacto>
+        <trabaja_objetivo rdf:resource="http://www.semanticweb.org/ia/practica#obj_flexibilidad"/>
+        <indicado_para rdf:resource="http://www.semanticweb.org/ia/practica#lumbalgia"/>
+        <contraindicado_para rdf:resource="http://www.semanticweb.org/ia/practica#osteoporosis"/>
+    </owl:NamedIndividual>
+    
+
+    <!--
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // General axioms
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    <rdf:Description>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDisjointClasses"/>
+        <owl:members rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://www.semanticweb.org/ia/practica#Cardiorrespiratoria"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/ia/practica#Metabolica"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/ia/practica#Osteoarticular"/>
+        </owl:members>
+    </rdf:Description>
 </rdf:RDF>
-
-
-
-<!-- Generated by the OWL API (version 4.5.29.2024-05-13T12:11:03Z) https://github.com/owlcs/owlapi -->
-
