@@ -139,6 +139,38 @@
     </owl:DatatypeProperty>
     
 
+    <!-- http://www.semanticweb.org/ia/practica#grupo_patologico -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/ia/practica#grupo_patologico">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/ia/practica#Enfermedad"/>
+        <rdfs:range>
+            <rdfs:Datatype>
+                <owl:oneOf>
+                    <rdf:Description>
+                        <rdf:type rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#List"/>
+                        <rdf:first>cardiorrespiratorio</rdf:first>
+                        <rdf:rest>
+                            <rdf:Description>
+                                <rdf:type rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#List"/>
+                                <rdf:first>metabolico</rdf:first>
+                                <rdf:rest>
+                                    <rdf:Description>
+                                        <rdf:type rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#List"/>
+                                        <rdf:first>osteoarticular</rdf:first>
+                                        <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                                    </rdf:Description>
+                                </rdf:rest>
+                            </rdf:Description>
+                        </rdf:rest>
+                    </rdf:Description>
+                </owl:oneOf>
+            </rdfs:Datatype>
+        </rdfs:range>
+        <rdfs:comment>Grupo patologico al que pertenece la enfermedad. Funcional: cada enfermedad pertenece a un solo grupo</rdfs:comment>
+    </owl:DatatypeProperty>
+    
+
     <!-- http://www.semanticweb.org/ia/practica#edad -->
 
     <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/ia/practica#edad">
@@ -583,30 +615,6 @@
     </owl:Class>
     
 
-    <!-- http://www.semanticweb.org/ia/practica#Cardiorrespiratoria -->
-
-    <owl:Class rdf:about="http://www.semanticweb.org/ia/practica#Cardiorrespiratoria">
-        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/ia/practica#Enfermedad"/>
-        <rdfs:comment>Grupo patologico de enfermedades del corazon, la circulacion o la respiracion (sirve para razonar por grupo)</rdfs:comment>
-    </owl:Class>
-    
-
-    <!-- http://www.semanticweb.org/ia/practica#Metabolica -->
-
-    <owl:Class rdf:about="http://www.semanticweb.org/ia/practica#Metabolica">
-        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/ia/practica#Enfermedad"/>
-        <rdfs:comment>Grupo patologico de enfermedades metabolicas, como diabetes o colesterol (sirve para razonar por grupo)</rdfs:comment>
-    </owl:Class>
-    
-
-    <!-- http://www.semanticweb.org/ia/practica#Osteoarticular -->
-
-    <owl:Class rdf:about="http://www.semanticweb.org/ia/practica#Osteoarticular">
-        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/ia/practica#Enfermedad"/>
-        <rdfs:comment>Grupo patologico de enfermedades de huesos, articulaciones o musculos (sirve para razonar por grupo)</rdfs:comment>
-    </owl:Class>
-    
-
     <!-- http://www.semanticweb.org/ia/practica#Padecimiento -->
 
     <owl:Class rdf:about="http://www.semanticweb.org/ia/practica#Padecimiento">
@@ -661,7 +669,8 @@
     <!-- http://www.semanticweb.org/ia/practica#hipertension -->
 
     <owl:NamedIndividual rdf:about="http://www.semanticweb.org/ia/practica#hipertension">
-        <rdf:type rdf:resource="http://www.semanticweb.org/ia/practica#Cardiorrespiratoria"/>
+        <rdf:type rdf:resource="http://www.semanticweb.org/ia/practica#Enfermedad"/>
+        <grupo_patologico>cardiorrespiratorio</grupo_patologico>
         <nombre>Hipertension arterial</nombre>
     </owl:NamedIndividual>
     
@@ -669,7 +678,8 @@
     <!-- http://www.semanticweb.org/ia/practica#epoc -->
 
     <owl:NamedIndividual rdf:about="http://www.semanticweb.org/ia/practica#epoc">
-        <rdf:type rdf:resource="http://www.semanticweb.org/ia/practica#Cardiorrespiratoria"/>
+        <rdf:type rdf:resource="http://www.semanticweb.org/ia/practica#Enfermedad"/>
+        <grupo_patologico>cardiorrespiratorio</grupo_patologico>
         <nombre>EPOC</nombre>
     </owl:NamedIndividual>
     
@@ -677,7 +687,8 @@
     <!-- http://www.semanticweb.org/ia/practica#diabetes -->
 
     <owl:NamedIndividual rdf:about="http://www.semanticweb.org/ia/practica#diabetes">
-        <rdf:type rdf:resource="http://www.semanticweb.org/ia/practica#Metabolica"/>
+        <rdf:type rdf:resource="http://www.semanticweb.org/ia/practica#Enfermedad"/>
+        <grupo_patologico>metabolico</grupo_patologico>
         <nombre>Diabetes tipo 2</nombre>
     </owl:NamedIndividual>
     
@@ -685,7 +696,8 @@
     <!-- http://www.semanticweb.org/ia/practica#colesterol -->
 
     <owl:NamedIndividual rdf:about="http://www.semanticweb.org/ia/practica#colesterol">
-        <rdf:type rdf:resource="http://www.semanticweb.org/ia/practica#Metabolica"/>
+        <rdf:type rdf:resource="http://www.semanticweb.org/ia/practica#Enfermedad"/>
+        <grupo_patologico>metabolico</grupo_patologico>
         <nombre>Colesterol alto</nombre>
     </owl:NamedIndividual>
     
@@ -693,7 +705,8 @@
     <!-- http://www.semanticweb.org/ia/practica#osteoporosis -->
 
     <owl:NamedIndividual rdf:about="http://www.semanticweb.org/ia/practica#osteoporosis">
-        <rdf:type rdf:resource="http://www.semanticweb.org/ia/practica#Osteoarticular"/>
+        <rdf:type rdf:resource="http://www.semanticweb.org/ia/practica#Enfermedad"/>
+        <grupo_patologico>osteoarticular</grupo_patologico>
         <nombre>Osteoporosis</nombre>
     </owl:NamedIndividual>
     
@@ -701,7 +714,8 @@
     <!-- http://www.semanticweb.org/ia/practica#artrosis -->
 
     <owl:NamedIndividual rdf:about="http://www.semanticweb.org/ia/practica#artrosis">
-        <rdf:type rdf:resource="http://www.semanticweb.org/ia/practica#Osteoarticular"/>
+        <rdf:type rdf:resource="http://www.semanticweb.org/ia/practica#Enfermedad"/>
+        <grupo_patologico>osteoarticular</grupo_patologico>
         <nombre>Artrosis (rodilla o cadera)</nombre>
     </owl:NamedIndividual>
     
@@ -709,7 +723,8 @@
     <!-- http://www.semanticweb.org/ia/practica#lumbalgia -->
 
     <owl:NamedIndividual rdf:about="http://www.semanticweb.org/ia/practica#lumbalgia">
-        <rdf:type rdf:resource="http://www.semanticweb.org/ia/practica#Osteoarticular"/>
+        <rdf:type rdf:resource="http://www.semanticweb.org/ia/practica#Enfermedad"/>
+        <grupo_patologico>osteoarticular</grupo_patologico>
         <nombre>Dolor lumbar cronico</nombre>
     </owl:NamedIndividual>
     
@@ -1260,20 +1275,4 @@
     </owl:NamedIndividual>
     
 
-    <!--
-    ///////////////////////////////////////////////////////////////////////////////////////
-    //
-    // General axioms
-    //
-    ///////////////////////////////////////////////////////////////////////////////////////
-     -->
-
-    <rdf:Description>
-        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDisjointClasses"/>
-        <owl:members rdf:parseType="Collection">
-            <rdf:Description rdf:about="http://www.semanticweb.org/ia/practica#Cardiorrespiratoria"/>
-            <rdf:Description rdf:about="http://www.semanticweb.org/ia/practica#Metabolica"/>
-            <rdf:Description rdf:about="http://www.semanticweb.org/ia/practica#Osteoarticular"/>
-        </owl:members>
-    </rdf:Description>
 </rdf:RDF>

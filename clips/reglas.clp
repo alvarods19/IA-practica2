@@ -77,11 +77,11 @@
       (bind ?max (max ?max ?p:gravedad)))
    ?max)
 
-;;; Gravedad maxima de las enfermedades de una clase, p. ej. Osteoarticular (-1 si ninguna)
-(deffunction MAIN::max-gravedad-grupo (?clase)
+;;; Gravedad maxima de las enfermedades de un grupo patologico, p. ej. osteoarticular (-1 si ninguna)
+(deffunction MAIN::max-gravedad-grupo (?grupo)
    (bind ?max -1)
    (do-for-all-instances ((?p Padecimiento))
-      (or (eq (class ?p:enfermedad) ?clase) (subclassp (class ?p:enfermedad) ?clase))
+      (eq (send ?p:enfermedad get-grupo_patologico) ?grupo)
       (bind ?max (max ?max ?p:gravedad)))
    ?max)
 
@@ -365,41 +365,28 @@
    =>
    (modify ?p (riesgo_clinico bajo)))
 
-;;; --- grupos_patologicos (padece): usa la jerarquia de Enfermedad ----------
-(defrule ABSTRACCION::grupo-cardiorrespiratorio
+;;; --- grupos_patologicos (padece): grupo_patologico de cada Enfermedad -----
+(defrule ABSTRACCION::grupo-patologico
+   "Anade al perfil el grupo patologico de cada enfermedad que padece"
    (object (is-a Padecimiento) (enfermedad ?e))
-   (object (is-a Cardiorrespiratoria) (name ?e))
-   ?p <- (perfil (grupos_patologicos $?g&:(not (member$ cardiorrespiratorio ?g))))
+   (object (is-a Enfermedad) (name ?e) (grupo_patologico ?gr))
+   ?p <- (perfil (grupos_patologicos $?g&:(not (member$ ?gr ?g))))
    =>
-   (modify ?p (grupos_patologicos ?g cardiorrespiratorio)))
-
-(defrule ABSTRACCION::grupo-metabolico
-   (object (is-a Padecimiento) (enfermedad ?e))
-   (object (is-a Metabolica) (name ?e))
-   ?p <- (perfil (grupos_patologicos $?g&:(not (member$ metabolico ?g))))
-   =>
-   (modify ?p (grupos_patologicos ?g metabolico)))
-
-(defrule ABSTRACCION::grupo-osteoarticular
-   (object (is-a Padecimiento) (enfermedad ?e))
-   (object (is-a Osteoarticular) (name ?e))
-   ?p <- (perfil (grupos_patologicos $?g&:(not (member$ osteoarticular ?g))))
-   =>
-   (modify ?p (grupos_patologicos ?g osteoarticular)))
+   (modify ?p (grupos_patologicos ?g ?gr)))
 
 ;;; --- tolerancia_impacto (padece osteoarticular, imc, franja_edad) ---------
 (defrule ABSTRACCION::tolerancia-impacto-nula
    "Problema osteoarticular moderado o grave, o edad muy avanzada"
    ?p <- (perfil (franja_edad ?f&~desconocido) (imc ~desconocido) (tolerancia_impacto desconocido))
-   (test (or (>= (max-gravedad-grupo Osteoarticular) 2) (eq ?f muy_avanzada)))
+   (test (or (>= (max-gravedad-grupo osteoarticular) 2) (eq ?f muy_avanzada)))
    =>
    (modify ?p (tolerancia_impacto nula)))
 
 (defrule ABSTRACCION::tolerancia-impacto-baja
    "Algun problema osteoarticular, sobrepeso/obesidad o edad avanzada"
    ?p <- (perfil (franja_edad ?f&~desconocido) (imc ?i&~desconocido) (tolerancia_impacto desconocido))
-   (test (not (or (>= (max-gravedad-grupo Osteoarticular) 2) (eq ?f muy_avanzada))))
-   (test (or (>= (max-gravedad-grupo Osteoarticular) 0)
+   (test (not (or (>= (max-gravedad-grupo osteoarticular) 2) (eq ?f muy_avanzada))))
+   (test (or (>= (max-gravedad-grupo osteoarticular) 0)
              (member$ ?i (create$ sobrepeso obesidad))
              (eq ?f avanzada)))
    =>
@@ -407,7 +394,7 @@
 
 (defrule ABSTRACCION::tolerancia-impacto-normal
    ?p <- (perfil (franja_edad joven) (imc delgado|saludable) (tolerancia_impacto desconocido))
-   (test (< (max-gravedad-grupo Osteoarticular) 0))
+   (test (< (max-gravedad-grupo osteoarticular) 0))
    =>
    (modify ?p (tolerancia_impacto normal)))
 

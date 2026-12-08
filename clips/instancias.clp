@@ -3,20 +3,20 @@
 ;;;
 ;;; Pocas instancias, las justas para probar el prototipo de punta a punta.
 ;;; Las reglas NO dependen de los nombres de instancia ([hipertension]...):
-;;; usan las clases y el slot nombre, asi que los nombres que ponga Protege
+;;; usan las clases y los slots (nombre, grupo_patologico...), asi que los nombres que ponga Protege
 ;;; pueden ser otros.
 ;;; ===========================================================================
 
 (definstances ontologia
 
    ;; ------------------------------------------------------------------ ENFERMEDADES
-   ([hipertension] of Cardiorrespiratoria (nombre "Hipertension arterial"))
-   ([epoc]         of Cardiorrespiratoria (nombre "EPOC"))
-   ([diabetes]     of Metabolica          (nombre "Diabetes tipo 2"))
-   ([colesterol]   of Metabolica          (nombre "Colesterol alto"))
-   ([osteoporosis] of Osteoarticular      (nombre "Osteoporosis"))
-   ([artrosis]     of Osteoarticular      (nombre "Artrosis (rodilla o cadera)"))
-   ([lumbalgia]    of Osteoarticular      (nombre "Dolor lumbar cronico"))
+   ([hipertension] of Enfermedad (grupo_patologico cardiorrespiratorio) (nombre "Hipertension arterial"))
+   ([epoc]         of Enfermedad (grupo_patologico cardiorrespiratorio) (nombre "EPOC"))
+   ([diabetes]     of Enfermedad (grupo_patologico metabolico)          (nombre "Diabetes tipo 2"))
+   ([colesterol]   of Enfermedad (grupo_patologico metabolico)          (nombre "Colesterol alto"))
+   ([osteoporosis] of Enfermedad (grupo_patologico osteoarticular)      (nombre "Osteoporosis"))
+   ([artrosis]     of Enfermedad (grupo_patologico osteoarticular)      (nombre "Artrosis (rodilla o cadera)"))
+   ([lumbalgia]    of Enfermedad (grupo_patologico osteoarticular)      (nombre "Dolor lumbar cronico"))
 
    ;; ------------------------------------------------------------------ OBJETIVOS
    ;; beneficia_a recoge AH7 (cardiorrespiratorio/metabolico -> resistencia)

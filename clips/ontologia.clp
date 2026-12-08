@@ -15,28 +15,18 @@
 
 ;;; ---------------------------------------------------------------------------
 ;;; ENFERMEDADES
-;;; La jerarquia permite razonar por grupo patologico con (is-a ...).
+;;; El grupo patologico es un atributo, no una subclase: los grupos no tienen
+;;; propiedades propias que los distingan (ver informe/registro-decisiones.md, D1).
 ;;; ---------------------------------------------------------------------------
 (defclass Enfermedad "Enfermedad cronica que condiciona el ejercicio"
    (is-a USER)
    (role concrete)
    (pattern-match reactive)
-   (slot nombre (type STRING) (create-accessor read-write)))
-
-(defclass Cardiorrespiratoria "Enfermedades del corazon, la circulacion o la respiracion"
-   (is-a Enfermedad)
-   (role concrete)
-   (pattern-match reactive))
-
-(defclass Metabolica "Enfermedades metabolicas (diabetes, colesterol...)"
-   (is-a Enfermedad)
-   (role concrete)
-   (pattern-match reactive))
-
-(defclass Osteoarticular "Enfermedades de huesos, articulaciones o musculos"
-   (is-a Enfermedad)
-   (role concrete)
-   (pattern-match reactive))
+   (slot nombre (type STRING) (create-accessor read-write))
+   ;; una enfermedad pertenece a un solo grupo (propiedad funcional en Protege)
+   (slot grupo_patologico (type SYMBOL)
+      (allowed-symbols cardiorrespiratorio metabolico osteoarticular)
+      (create-accessor read-write)))
 
 ;;; ---------------------------------------------------------------------------
 ;;; PADECIMIENTO: relacion reificada Persona-Enfermedad con su gravedad.
