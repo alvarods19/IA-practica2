@@ -58,6 +58,57 @@ Ontología (clases): `Persona`, `Enfermedad` (sin subclases: el grupo es el atri
   - el trabajo lo hacen cadenas de reglas, no algoritmos en la parte derecha;
   - control con módulos y `focus`, y `salience` solo cuando esté justificado;
   - el código va comentado.
-- Pruebas: la rúbrica pide 6 o más casos variados, incluidos casos no usados durante el desarrollo, cada uno con su salida original y una explicación.
+- Pruebas: la rúbrica pide 6 o más casos variados, incluidos casos no usados durante el desarrollo, cada uno con su salida original y una explicación (detalle en *Indicaciones del profesor → Juegos de prueba*).
 - El uso de IA hay que declararlo en el informe.
+
+## Indicaciones del profesor
+
+Apuntes de clase sobre la práctica. Si chocan con el plan (`plan/plan-practica-SBC.md`), mandan estas indicaciones. Antes de proponer un cambio de diseño, comprobad que no cae en ninguno de los errores típicos.
+
+### Errores típicos (diseño)
+
+- **Hacer demasiadas preguntas** al usuario. Preguntad solo los datos que alguna regla usa de verdad.
+- **Duplicar clases** de la ontología para el problema abstracto y el concreto (p. ej. "persona abstracta" y "persona concreta"). Todo va en la misma clase. Aquí el perfil abstracto es un `deftemplate` (`perfil`), no una clase.
+- **Empezar a resolver el problema en la fase de abstracción.** La abstracción describe a la persona; decidir qué ejercicios encajan es trabajo del refinamiento.
+- **Sí se permite:** en el **refinamiento**, usar a la vez slots del problema concreto (`Persona`, `Padecimiento`) y del abstracto (`perfil`, `solucion`).
+- **Poner clases "porque sí"** en la ontología. Una subclase solo se justifica si tiene slots u otra cosa propia que no tenga la superclase.
+- **Dividir una clase porque ayuda a la fase de abstracción** es un error. La ontología describe el dominio: **no es una estructura para facilitar la programación**. (Por eso `Enfermedad` no tiene subclases: ver `informe/registro-decisiones.md`, D1.)
+
+### Informe: qué va en cada sección
+
+El nivel de detalle va subiendo de una sección a la siguiente.
+
+- **Identificación.**
+- **Conceptualización (alto nivel).** Aquí **no** se habla de la ontología: ni clases, ni atributos, ni código.
+  - Conceptos importantes del dominio.
+  - Problemas y subproblemas.
+  - Qué información se pide al usuario.
+  - Metodología de resolución a alto nivel ("lo resolveremos así…"): clasificación heurística + refinamiento.
+  - Resultado: se mostrará por pantalla un listado de ejercicios.
+  - Resolución informal: detallar más la metodología (preguntas del test, cómo se resuelve).
+- **Formalización (nivel medio).**
+  - La ontología: **diagrama** y descripción detallada de clases, atributos y relaciones. Los atributos obvios (edad, nombre…) no hace falta explicarlos.
+  - Razonamiento: qué metodología se usa y por qué. Explicar la clasificación heurística y detallar el refinamiento. Hablar de la abstracción y de la resolución.
+- **Implementación (máximo detalle).**
+  - CLIPS y el código: explicar los módulos (clasificación, salida, etc.).
+  - Cómo se hace el refinamiento: qué algoritmos se usan, por qué y qué resultados dan.
+  - Funciones y reglas principales. Si hay reglas parecidas, no hace falta explicarlas todas una a una.
+  - Si hay varios ficheros, explicar cada uno.
+  - Cómo se ejecuta (tipo README).
+
+### Juegos de prueba
+
+- **6 juegos de prueba**, numerados `JP1`, `JP2`…
+- Para cada uno: el **arquetipo de usuario**, la **traza (log) de la ejecución** y una **valoración** que razone que el resultado es adecuado.
+- Si un resultado no es adecuado, revisad primero el **número de instancias**: con pocas instancias (sobre todo ejercicios) el sistema no puede hacerlo bien. Para generar instancias se puede usar un script o un LLM.
+
+### Entrevista (defensa)
+
+- Alguien del grupo tiene que llevar un portátil con **CLIPS instalado**.
+- Se ejecuta la práctica en modo interactivo y se prueban un par de casos: hay que tener **preparada una ejecución interactiva**.
+
+### Longitud
+
+- Dos partes: **documentación** (unas 30 páginas) y **juegos de prueba**.
+- En total, lo normal es entre **40 y 60 páginas**.
 

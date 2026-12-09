@@ -25,6 +25,8 @@ cd clips
 cat run.clp ../pruebas/caso1.txt | clips
 ```
 
+Si sale `[ARGACCES2] Function batch was unable to open file run.clp`, es que CLIPS se ha abierto en otra carpeta. Hay que salir con `(exit)`, hacer `cd` a `clips/` y volver a abrirlo. En CLIPSIDE (6.4) se puede cambiar de carpeta sin salir con `(chdir "/ruta/al/repo/clips")` o desde el menú de directorio del IDE. Dar la ruta completa a `batch` no basta, porque `run.clp` carga el resto de ficheros con rutas relativas.
+
 [run.clp](run.clp) hace `(clear)`, carga los ficheros en el orden `main → ontologia → instancias → reglas` y después hace `(reset)` y `(run)`. El `(reset)` crea las instancias de `definstances` (enfermedades, objetivos y ejercicios) y el `(run)` dispara `MAIN::inicio`.
 
 ---
