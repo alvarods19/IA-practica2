@@ -61,6 +61,22 @@ Ontología (clases): `Persona`, `Enfermedad` (sin subclases: el grupo es el atri
 - Pruebas: la rúbrica pide 6 o más casos variados, incluidos casos no usados durante el desarrollo, cada uno con su salida original y una explicación (detalle en *Indicaciones del profesor → Juegos de prueba*).
 - El uso de IA hay que declararlo en el informe.
 
+## Registro de decisiones (obligatorio)
+
+Después de cada cambio relevante en el código o la ontología, o de cada decisión de diseño, **actualiza `informe/registro-decisiones.md`** en la misma tarea, sin esperar a que te lo pidan.
+
+- **Qué cuenta como relevante:**
+  - cambios en la ontología (clases, propiedades, instancias importantes);
+  - reglas o módulos nuevos, quitados o con otra lógica;
+  - cambios en las preguntas al usuario o en el perfil abstracto;
+  - nuevos juegos de prueba y sus resultados;
+  - decisiones tomadas o dejadas abiertas, incluso sin tocar código.
+- **Qué no cuenta:** erratas, comentarios, formato o renombres internos sin efecto en el diseño.
+- **Decisión nueva:** añade una entrada `Dn` (número siguiente) con el formato de las que ya hay: fecha, fase, estado, contexto, decisión, alternativas, cambios hechos, pendiente y *Para el informe*. Añádela también a la tabla resumen del principio.
+- **Algo que ya tiene entrada** (p. ej. se cierra un pendiente o una decisión `abierto` pasa a `aplicado`): actualiza esa entrada y su fila de la tabla. No crees una entrada nueva.
+- **Fase:** usa las secciones del informe según *Indicaciones del profesor*. La ontología va en formalización, no en conceptualización.
+- **Al acabar,** di en la respuesta qué entrada has añadido o cambiado.
+
 ## Indicaciones del profesor
 
 Apuntes de clase sobre la práctica. Si chocan con el plan (`plan/plan-practica-SBC.md`), mandan estas indicaciones. Antes de proponer un cambio de diseño, comprobad que no cae en ninguno de los errores típicos.
