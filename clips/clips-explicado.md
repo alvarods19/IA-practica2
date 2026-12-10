@@ -1,6 +1,6 @@
 # CLIPS explicado con nuestra práctica
 
-Este documento explica cómo ejecutar y probar el sistema en CLIPS y cómo funciona por dentro, con el caso 1 como ejemplo.
+Este documento explica cómo ejecutar y probar el sistema en CLIPS y cómo funciona por dentro, con el caso 1 como ejemplo. La explicación detallada de cada fichero, función y regla está en [codigo-explicado.md](codigo-explicado.md).
 
 ---
 
