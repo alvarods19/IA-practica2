@@ -1,49 +1,69 @@
-         CLIPS (6.4.2 1/14/25)
+         CLIPS (6.30 3/17/15)
 CLIPS> CLIPS> TRUE
 CLIPS> TRUE
 CLIPS> TRUE
 CLIPS> TRUE
 CLIPS> CLIPS> 
 =====================================================
-  Programa de ejercicio para personas mayores (v1)  
+  Programa de ejercicio para personas mayores (v2)  
 =====================================================
 
 --- Datos personales ---
 Edad (anos) [65-120]: Altura (cm) [100-220]: Peso (kg) [30-250]: 
 --- Forma fisica ---
-Nivel de actividad fisica actual (sedentario moderado activo): Esfuerzo que nota al caminar 10 min a paso normal (Borg: 0 nada, 10 maximo) [0-10]: 
+Nivel de actividad fisica actual (sedentario moderado activo): Esfuerzo que nota al caminar 10 min a paso normal (Borg: 6 ninguno, 20 maximo) [6-20]: 
 --- Caidas y movilidad ---
 Caidas en los ultimos 12 meses [0-50]: Puede mover los brazos con normalidad? (si no): Puede ponerse de pie y dar unos pasos, aunque sea con ayuda? (si no): 
+--- Seguridad ---
+Ha tenido dolor en el pecho, mareos o perdidas de conocimiento al hacer esfuerzo? (si no): 
+--- Material e instalaciones que tiene (ademas de una silla) ---
+  1. pesas
+  2. banda_elastica
+  3. bicicleta_estatica
+  4. piscina
+Escriba el numero de cada uno que tenga, de uno en uno, y 0 para terminar.
+Opcion [0-4]: 
 --- Enfermedades ---
   1. Hipertension arterial
-  2. EPOC
-  3. Diabetes tipo 2
-  4. Colesterol alto
-  5. Osteoporosis
-  6. Artrosis (rodilla o cadera)
-  7. Dolor lumbar cronico
+  2. Cardiopatia isquemica
+  3. EPOC
+  4. Diabetes tipo 2
+  5. Colesterol alto
+  6. Osteoporosis
+  7. Artrosis (rodilla o cadera)
+  8. Dolor lumbar cronico
 Escriba el numero de cada enfermedad que tenga, de una en una, y 0 para terminar.
-Enfermedad [0-7]:    Gravedad de Hipertension arterial (0 controlada, 1 leve, 2 moderada, 3 grave) [0-3]: Enfermedad [0-7]:    Gravedad de Diabetes tipo 2 (0 controlada, 1 leve, 2 moderada, 3 grave) [0-3]: Enfermedad [0-7]: 
+Enfermedad [0-8]:    Gravedad de Hipertension arterial (0 controlada, 1 leve, 2 moderada, 3 grave o no controlada) [0-3]: Enfermedad [0-8]:    Gravedad de Diabetes tipo 2 (0 controlada, 1 leve, 2 moderada, 3 grave o no controlada) [0-3]: Enfermedad [0-8]: 
 =====================================================
 PERFIL ABSTRACTO
   franja_edad: joven   tolerancia_esfuerzo: media   imc: obesidad
   riesgo_caidas: bajo   capacidad_funcional: baja   riesgo_clinico: medio
-  tolerancia_impacto: baja   perfil_fragilidad: pre_fragil   necesita_apoyo: ninguno
+  tolerancia_impacto: baja   perfil_fragilidad: pre_fragil   estabilidad: estable
   grupos_patologicos: cardiorrespiratorio metabolico
 
 SOLUCION ABSTRACTA
-  nivel: inicial   dias/semana: 3   duracion: 35 min   intensidad maxima: 0
+  opcion: programa   nivel: inicial   variedad: baja
+  dias/semana: 5 (3 completas de 40 min + 2 ligeras de 30 min)
+  esfuerzo objetivo: Borg 10-12 (escala 6-20)   intensidad maxima: 0
   objetivos prioritarios:
+    fortalecimiento_muscular (peso 3) <- AH7-8_diabetes
     resistencia (peso 3) <- AH7 AH7-8_diabetes AH7-8_hipertension
     flexibilidad (peso 1) <- AH9
+  parte principal (orden y % del tiempo): equilibrio 15% resistencia 60% fortalecimiento_muscular 25%
 
 EJERCICIOS DESCARTADOS
+    Golf (recorrido a pie): REF2 intensidad 1 > maxima 0
+    Baile en grupo: REF2 intensidad 1 > maxima 0
     Tai chi adaptado: REF2 intensidad 1 > maxima 0
+    Aquagym: REF11 falta material: piscina
+    Natacion suave: REF2 intensidad 1 > maxima 0
+    Marcha nordica: REF2 intensidad 1 > maxima 0
     Caminar talon-punta: REF2 intensidad 1 > maxima 0
-    Subir y bajar un escalon: REF2 intensidad 2 > maxima 0
-    Sentadilla con peso: REF2 intensidad 2 > maxima 0
+    Sentadilla con peso: REF1 contraindicado para Hipertension arterial
     Press de hombros con mancuernas ligeras: REF1 contraindicado para Hipertension arterial
     Flexiones contra la pared: REF2 intensidad 1 > maxima 0
+    Remo con banda elastica sentado: REF11 falta material: banda_elastica
+    Subir y bajar un escalon: REF2 intensidad 2 > maxima 0
     Trote suave: REF2 intensidad 2 > maxima 0
     Bicicleta estatica: REF2 intensidad 1 > maxima 0
     Caminar a paso ligero: REF2 intensidad 1 > maxima 0
@@ -51,66 +71,119 @@ EJERCICIOS DESCARTADOS
 =====================================================
 PROGRAMA SEMANAL
 
-### Lunes (36 min)
+### Lunes (40 min)
   CALENTAMIENTO
-    - Pedaleo sentado (8 min)
-        Sentado, mover las piernas como si se pedaleara, sin resistencia
-        [puntuacion 6: REF4_obj_resistencia REF5_diabetes REF6]
-  PRINCIPAL
-    - Aerobic de brazos sentado (10 min)
-        Golpes al aire y elevaciones de brazos alternas a ritmo continuo
-        [puntuacion 8: REF4_obj_resistencia REF5_hipertension REF5_diabetes REF6]
-    - Caminar a ritmo suave (10 min)
+    - Caminar a ritmo suave (6 min)
         Caminar a un ritmo que permita hablar sin esfuerzo
         [puntuacion 8: REF4_obj_resistencia REF5_hipertension REF5_diabetes REF6]
-    - Alcances sentado (5 min)
-        Sentado sin apoyar la espalda, alcanzar objetos a los lados y al frente
-        [puntuacion 1: REF6]
-  ESTIRAMIENTO
-    - Respiracion diafragmatica (3 min)
-        Inspirar por la nariz hinchando el abdomen y espirar lento por la boca
-        [puntuacion 6: REF4_obj_resistencia REF5_hipertension REF6]
-
-### Miercoles (36 min)
-  CALENTAMIENTO
-    - Marcha en el sitio con apoyo (5 min)
-        Levantar las rodillas alternativamente, con una mano en el respaldo de una silla
-        [puntuacion 4: REF4_obj_resistencia REF6]
   PRINCIPAL
-    - Aerobic de brazos sentado (10 min)
-        Golpes al aire y elevaciones de brazos alternas a ritmo continuo
-        [puntuacion 8: REF4_obj_resistencia REF5_hipertension REF5_diabetes REF6]
-    - Caminar a ritmo suave (10 min)
-        Caminar a un ritmo que permita hablar sin esfuerzo
-        [puntuacion 8: REF4_obj_resistencia REF5_hipertension REF5_diabetes REF6]
-    - Pedaleo sentado (8 min)
-        Sentado, mover las piernas como si se pedaleara, sin resistencia
-        [puntuacion 6: REF4_obj_resistencia REF5_diabetes REF6]
-  ESTIRAMIENTO
-    - Respiracion diafragmatica (3 min)
-        Inspirar por la nariz hinchando el abdomen y espirar lento por la boca
-        [puntuacion 6: REF4_obj_resistencia REF5_hipertension REF6]
-
-### Viernes (35 min)
-  CALENTAMIENTO
-    - Circulos de brazos sentado (4 min)
-        Circulos amplios con los brazos hacia delante y hacia atras
-        [puntuacion 2: REF4_obj_flexibilidad REF6]
-    - Respiracion diafragmatica (3 min)
-        Inspirar por la nariz hinchando el abdomen y espirar lento por la boca
-        [puntuacion 6: REF4_obj_resistencia REF5_hipertension REF6]
-  PRINCIPAL
-    - Aerobic de brazos sentado (10 min)
-        Golpes al aire y elevaciones de brazos alternas a ritmo continuo
-        [puntuacion 8: REF4_obj_resistencia REF5_hipertension REF5_diabetes REF6]
-    - Caminar a ritmo suave (10 min)
-        Caminar a un ritmo que permita hablar sin esfuerzo
-        [puntuacion 8: REF4_obj_resistencia REF5_hipertension REF5_diabetes REF6]
-    - Sentarse y levantarse de la silla (6 min, 1 x 10 rep)
+    - Sentarse y levantarse de la silla (4 min, 1 x 10 rep)
         Levantarse de una silla sin usar los brazos (o con ellos si hace falta) y volver a sentarse despacio
-        [puntuacion 3: REF5_diabetes REF6]
+        [puntuacion 6: REF4_obj_fortalecimiento REF5_diabetes REF6]
+    - Paseo (20 min, actividad)
+        Paseo por terreno llano a un ritmo que permita hablar
+        [puntuacion 8: REF4_obj_resistencia REF5_hipertension REF5_diabetes REF6]
+    - Elevacion frontal de brazos sentado (4 min, 1 x 10 rep)
+        Sentado, subir los brazos estirados por delante hasta la altura de los hombros y bajar despacio
+        [puntuacion 5: REF4_obj_fortalecimiento REF4_obj_flexibilidad REF6]
   ESTIRAMIENTO
+    - Respiracion diafragmatica (3 min)
+        Inspirar por la nariz hinchando el abdomen y espirar lento por la boca
+        [puntuacion 6: REF4_obj_resistencia REF5_hipertension REF6]
+    - Estiramiento de cuadriceps con apoyo (3 min)
+        De pie agarrado a una silla, llevar el talon hacia el gluteo con ayuda de la mano o de una toalla
+        [puntuacion 2: REF4_obj_flexibilidad REF6]
+
+### Martes (30 min, dia ligero)
+  CALENTAMIENTO
+    - Caminar a ritmo suave (5 min)
+        Caminar a un ritmo que permita hablar sin esfuerzo
+        [puntuacion 8: REF4_obj_resistencia REF5_hipertension REF5_diabetes REF6]
+  PRINCIPAL
+    - Gimnasia en silla en grupo (20 min, actividad en grupo)
+        Clase en grupo sentados en una silla: movilidad, brazos y ritmo suave
+        [puntuacion 7: REF4_obj_fortalecimiento REF4_obj_resistencia REF6]
+  ESTIRAMIENTO
+    - Respiracion diafragmatica (3 min)
+        Inspirar por la nariz hinchando el abdomen y espirar lento por la boca
+        [puntuacion 6: REF4_obj_resistencia REF5_hipertension REF6]
     - Estiramiento suave de cuello (2 min)
         Inclinar la cabeza hacia cada hombro y mantener 15 s
         [puntuacion 2: REF4_obj_flexibilidad REF6]
+
+### Miercoles (41 min)
+  CALENTAMIENTO
+    - Pedaleo sentado (6 min)
+        Sentado, mover las piernas como si se pedaleara, sin resistencia
+        [puntuacion 6: REF4_obj_resistencia REF5_diabetes REF6]
+  PRINCIPAL
+    - Sentarse y levantarse de la silla (4 min, 1 x 10 rep)
+        Levantarse de una silla sin usar los brazos (o con ellos si hace falta) y volver a sentarse despacio
+        [puntuacion 6: REF4_obj_fortalecimiento REF5_diabetes REF6]
+    - Aerobic de brazos sentado (10 min)
+        Golpes al aire y elevaciones de brazos alternas a ritmo continuo
+        [puntuacion 8: REF4_obj_resistencia REF5_hipertension REF5_diabetes REF6]
+    - Caminar a ritmo suave (7 min)
+        Caminar a un ritmo que permita hablar sin esfuerzo
+        [puntuacion 8: REF4_obj_resistencia REF5_hipertension REF5_diabetes REF6]
+    - Elevacion lateral de pierna con apoyo (4 min, 1 x 10 rep)
+        De pie agarrado a una silla, separar una pierna hacia el lado y volver despacio
+        [puntuacion 4: REF4_obj_fortalecimiento REF6]
+    - Flexion de codos (biceps) (4 min, 1 x 12 rep)
+        Sentado, doblar los codos subiendo una botella de agua o una mancuerna ligera hacia el hombro
+        [puntuacion 4: REF4_obj_fortalecimiento REF6]
+  ESTIRAMIENTO
+    - Respiracion diafragmatica (3 min)
+        Inspirar por la nariz hinchando el abdomen y espirar lento por la boca
+        [puntuacion 6: REF4_obj_resistencia REF5_hipertension REF6]
+    - Estiramiento de gemelos en la pared (3 min)
+        Manos en la pared, una pierna atras con el talon en el suelo
+        [puntuacion 2: REF4_obj_flexibilidad REF6]
+
+### Viernes (40 min)
+  CALENTAMIENTO
+    - Pedaleo sentado (6 min)
+        Sentado, mover las piernas como si se pedaleara, sin resistencia
+        [puntuacion 6: REF4_obj_resistencia REF5_diabetes REF6]
+  PRINCIPAL
+    - Extension de cadera con apoyo (4 min, 1 x 10 rep)
+        De pie agarrado al respaldo de una silla, llevar una pierna recta hacia atras sin inclinar el tronco
+        [puntuacion 4: REF4_obj_fortalecimiento REF6]
+    - Paseo (20 min, actividad)
+        Paseo por terreno llano a un ritmo que permita hablar
+        [puntuacion 8: REF4_obj_resistencia REF5_hipertension REF5_diabetes REF6]
+    - Elevacion lateral de brazos sentado (4 min, 1 x 10 rep)
+        Sentado, subir los brazos hacia los lados hasta la altura de los hombros, con una botella de agua en cada mano
+        [puntuacion 4: REF4_obj_fortalecimiento REF6]
+  ESTIRAMIENTO
+    - Respiracion diafragmatica (3 min)
+        Inspirar por la nariz hinchando el abdomen y espirar lento por la boca
+        [puntuacion 6: REF4_obj_resistencia REF5_hipertension REF6]
+    - Estiramiento de isquiotibiales sentado (3 min)
+        Sentado en el borde de la silla con una pierna estirada, inclinarse un poco hacia delante
+        [puntuacion 2: REF4_obj_flexibilidad REF6]
+
+### Sabado (30 min, dia ligero)
+  CALENTAMIENTO
+    - Caminar a ritmo suave (5 min)
+        Caminar a un ritmo que permita hablar sin esfuerzo
+        [puntuacion 8: REF4_obj_resistencia REF5_hipertension REF5_diabetes REF6]
+  PRINCIPAL
+    - Gimnasia en silla en grupo (20 min, actividad en grupo)
+        Clase en grupo sentados en una silla: movilidad, brazos y ritmo suave
+        [puntuacion 7: REF4_obj_fortalecimiento REF4_obj_resistencia REF6]
+  ESTIRAMIENTO
+    - Estiramiento de pecho y hombros (3 min)
+        Entrelazar las manos detras de la espalda y abrir el pecho
+        [puntuacion 2: REF4_obj_flexibilidad REF6]
+    - Estiramiento de brazos por detras (2 min)
+        Llevar una mano a la espalda por encima del hombro y empujar suave el codo con la otra mano
+        [puntuacion 2: REF4_obj_flexibilidad REF6]
+
+=====================================================
+AVISOS PERSONALES
+  - En la parte principal el esfuerzo debe notarse entre 10 y 12 (escala de Borg 6-20). Si nota mas, baje el ritmo.
+  - Hipertension arterial: No haga la sesion si la tension es de 160/100 o mas. No aguante la respiracion al hacer fuerza.
+  - Diabetes tipo 2: Mida la glucosa antes: con menos de 100 tome algo de azucar; con mas de 250 no haga la sesion. Revise sus pies.
+  - Revise el programa dentro de 4 semanas, o antes si tiene una caida, un ingreso o un cambio de medicacion.
 CLIPS> 

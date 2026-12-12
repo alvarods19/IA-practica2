@@ -1,0 +1,235 @@
+         CLIPS (6.4.2 1/14/25)
+CLIPS> CLIPS> TRUE
+CLIPS> TRUE
+CLIPS> TRUE
+CLIPS> TRUE
+CLIPS> CLIPS> 
+=====================================================
+  Programa de ejercicio para personas mayores (v1)  
+=====================================================
+
+--- Datos personales ---
+Edad (anos) [65-120]: Altura (cm) [100-220]: Peso (kg) [30-250]: 
+--- Forma fisica ---
+Nivel de actividad fisica actual (sedentario moderado activo): Esfuerzo que nota al caminar 10 min a paso normal (Borg: 0 nada, 10 maximo) [0-10]: 
+--- Caidas y movilidad ---
+Caidas en los ultimos 12 meses [0-50]: Puede mover los brazos con normalidad? (si no): Puede ponerse de pie y dar unos pasos, aunque sea con ayuda? (si no): 
+--- Enfermedades ---
+  1. Hipertension arterial
+  2. EPOC
+  3. Diabetes tipo 2
+  4. Colesterol alto
+  5. Osteoporosis
+  6. Artrosis (rodilla o cadera)
+  7. Dolor lumbar cronico
+Escriba el numero de cada enfermedad que tenga, de una en una, y 0 para terminar.
+Enfermedad [0-7]: 
+=====================================================
+PERFIL ABSTRACTO
+  franja_edad: joven   tolerancia_esfuerzo: alta   imc: saludable
+  riesgo_caidas: bajo   capacidad_funcional: alta   riesgo_clinico: bajo
+  tolerancia_impacto: normal   perfil_fragilidad: no_fragil   necesita_apoyo: ninguno
+  grupos_patologicos: 
+
+SOLUCION ABSTRACTA
+  nivel: mantenimiento   dias/semana: 5   duracion: 70 min   intensidad maxima: 2
+  objetivos prioritarios:
+    flexibilidad (peso 1) <- AH9
+    fortalecimiento_muscular (peso 2) <- AH10
+    resistencia (peso 2) <- AH10
+
+EJERCICIOS DESCARTADOS
+
+=====================================================
+PROGRAMA SEMANAL
+
+### Lunes (70 min)
+  CALENTAMIENTO
+    - Caminar a ritmo suave (10 min)
+        Caminar a un ritmo que permita hablar sin esfuerzo
+        [puntuacion 2: REF4_obj_resistencia]
+    - Respiracion diafragmatica (3 min)
+        Inspirar por la nariz hinchando el abdomen y espirar lento por la boca
+        [puntuacion 2: REF4_obj_resistencia]
+  PRINCIPAL
+    - Subir y bajar un escalon (10 min)
+        Subir y bajar un escalon de 15-20 cm alternando la pierna
+        [puntuacion 5: REF4_obj_fortalecimiento REF4_obj_resistencia REF6]
+    - Sentadilla con peso (8 min, 3 x 12 rep)
+        Sentadilla con mancuernas en las manos
+        [puntuacion 3: REF4_obj_fortalecimiento REF6]
+    - Trote suave (15 min)
+        Trote lento en terreno llano
+        [puntuacion 3: REF4_obj_resistencia REF6]
+    - Aerobic de brazos sentado (10 min)
+        Golpes al aire y elevaciones de brazos alternas a ritmo continuo
+        [puntuacion 2: REF4_obj_resistencia]
+    - Extension de rodilla sentado (6 min, 3 x 10 rep)
+        Sentado, estirar una pierna hasta dejarla recta, mantener 2 s y bajar
+        [puntuacion 2: REF4_obj_fortalecimiento]
+  ESTIRAMIENTO
+    - Estiramiento suave de cuello (2 min)
+        Inclinar la cabeza hacia cada hombro y mantener 15 s
+        [puntuacion 1: REF4_obj_flexibilidad]
+    - Estiramiento de gemelos en la pared (3 min)
+        Manos en la pared, una pierna atras con el talon en el suelo
+        [puntuacion 1: REF4_obj_flexibilidad]
+    - Estiramiento de isquiotibiales sentado (3 min)
+        Sentado en el borde de la silla con una pierna estirada, inclinarse un poco hacia delante
+        [puntuacion 1: REF4_obj_flexibilidad]
+
+### Martes (70 min)
+  CALENTAMIENTO
+    - Marcha en el sitio con apoyo (5 min)
+        Levantar las rodillas alternativamente, con una mano en el respaldo de una silla
+        [puntuacion 2: REF4_obj_resistencia]
+    - Pedaleo sentado (8 min)
+        Sentado, mover las piernas como si se pedaleara, sin resistencia
+        [puntuacion 2: REF4_obj_resistencia]
+  PRINCIPAL
+    - Subir y bajar un escalon (10 min)
+        Subir y bajar un escalon de 15-20 cm alternando la pierna
+        [puntuacion 5: REF4_obj_fortalecimiento REF4_obj_resistencia REF6]
+    - Bicicleta estatica (15 min)
+        Pedalear con resistencia suave a ritmo constante
+        [puntuacion 2: REF4_obj_resistencia]
+    - Caminar a paso ligero (15 min)
+        Caminar a un ritmo que cueste algo hablar (Borg 4-5)
+        [puntuacion 2: REF4_obj_resistencia]
+    - Flexiones contra la pared (6 min, 3 x 10 rep)
+        De pie frente a la pared, flexionar los codos acercando el pecho y empujar
+        [puntuacion 2: REF4_obj_fortalecimiento]
+  ESTIRAMIENTO
+    - Estiramiento de pecho y hombros (3 min)
+        Entrelazar las manos detras de la espalda y abrir el pecho
+        [puntuacion 1: REF4_obj_flexibilidad]
+    - Rotacion de tronco sentado (3 min)
+        Sentado, girar el tronco hacia un lado ayudandose del respaldo
+        [puntuacion 1: REF4_obj_flexibilidad]
+    - Respiracion diafragmatica (3 min)
+        Inspirar por la nariz hinchando el abdomen y espirar lento por la boca
+        [puntuacion 2: REF4_obj_resistencia]
+    - Estiramiento suave de cuello (2 min)
+        Inclinar la cabeza hacia cada hombro y mantener 15 s
+        [puntuacion 1: REF4_obj_flexibilidad]
+
+### Miercoles (72 min)
+  CALENTAMIENTO
+    - Circulos de brazos sentado (4 min)
+        Circulos amplios con los brazos hacia delante y hacia atras
+        [puntuacion 1: REF4_obj_flexibilidad]
+    - Movilidad articular sentado (5 min)
+        Circulos lentos de cuello, hombros, munecas y tobillos sentado en una silla
+        [puntuacion 1: REF4_obj_flexibilidad]
+    - Marcha en el sitio con apoyo (5 min)
+        Levantar las rodillas alternativamente, con una mano en el respaldo de una silla
+        [puntuacion 2: REF4_obj_resistencia]
+  PRINCIPAL
+    - Press de hombros con mancuernas ligeras (6 min, 3 x 12 rep)
+        Sentado, subir dos mancuernas ligeras por encima de la cabeza
+        [puntuacion 2: REF4_obj_fortalecimiento]
+    - Elevacion de talones con apoyo (5 min, 3 x 12 rep)
+        De pie agarrado al respaldo de una silla, subir a puntillas y bajar despacio
+        [puntuacion 2: REF4_obj_fortalecimiento]
+    - Remo con banda elastica sentado (6 min, 3 x 12 rep)
+        Tirar de una banda elastica hacia el pecho juntando las escapulas
+        [puntuacion 2: REF4_obj_fortalecimiento]
+    - Sentarse y levantarse de la silla (6 min, 3 x 10 rep)
+        Levantarse de una silla sin usar los brazos (o con ellos si hace falta) y volver a sentarse despacio
+        [puntuacion 2: REF4_obj_fortalecimiento]
+    - Tai chi adaptado (15 min)
+        Secuencia lenta de movimientos de tai chi
+        [puntuacion 1: REF4_obj_flexibilidad]
+    - Sentadilla con peso (8 min, 3 x 12 rep)
+        Sentadilla con mancuernas en las manos
+        [puntuacion 3: REF4_obj_fortalecimiento REF6]
+  ESTIRAMIENTO
+    - Estiramiento de gemelos en la pared (3 min)
+        Manos en la pared, una pierna atras con el talon en el suelo
+        [puntuacion 1: REF4_obj_flexibilidad]
+    - Estiramiento de isquiotibiales sentado (3 min)
+        Sentado en el borde de la silla con una pierna estirada, inclinarse un poco hacia delante
+        [puntuacion 1: REF4_obj_flexibilidad]
+    - Estiramiento de pecho y hombros (3 min)
+        Entrelazar las manos detras de la espalda y abrir el pecho
+        [puntuacion 1: REF4_obj_flexibilidad]
+    - Rotacion de tronco sentado (3 min)
+        Sentado, girar el tronco hacia un lado ayudandose del respaldo
+        [puntuacion 1: REF4_obj_flexibilidad]
+
+### Viernes (70 min)
+  CALENTAMIENTO
+    - Caminar a ritmo suave (10 min)
+        Caminar a un ritmo que permita hablar sin esfuerzo
+        [puntuacion 2: REF4_obj_resistencia]
+    - Circulos de brazos sentado (4 min)
+        Circulos amplios con los brazos hacia delante y hacia atras
+        [puntuacion 1: REF4_obj_flexibilidad]
+  PRINCIPAL
+    - Trote suave (15 min)
+        Trote lento en terreno llano
+        [puntuacion 3: REF4_obj_resistencia REF6]
+    - Subir y bajar un escalon (10 min)
+        Subir y bajar un escalon de 15-20 cm alternando la pierna
+        [puntuacion 5: REF4_obj_fortalecimiento REF4_obj_resistencia REF6]
+    - Alcances sentado (5 min)
+        Sentado sin apoyar la espalda, alcanzar objetos a los lados y al frente
+        [puntuacion 0: ]
+    - Apoyo sobre una pierna con apoyo (5 min)
+        Agarrado a una silla, levantar un pie y mantener 10 s; cambiar de pierna
+        [puntuacion 0: ]
+    - Caminar talon-punta (5 min)
+        Caminar en linea recta poniendo el talon justo delante de la punta del otro pie
+        [puntuacion 0: ]
+    - Transferencia de peso con apoyo (5 min)
+        Con las manos en una silla, pasar el peso de una pierna a otra y de delante atras
+        [puntuacion 0: ]
+  ESTIRAMIENTO
+    - Respiracion diafragmatica (3 min)
+        Inspirar por la nariz hinchando el abdomen y espirar lento por la boca
+        [puntuacion 2: REF4_obj_resistencia]
+    - Estiramiento suave de cuello (2 min)
+        Inclinar la cabeza hacia cada hombro y mantener 15 s
+        [puntuacion 1: REF4_obj_flexibilidad]
+    - Estiramiento de gemelos en la pared (3 min)
+        Manos en la pared, una pierna atras con el talon en el suelo
+        [puntuacion 1: REF4_obj_flexibilidad]
+    - Estiramiento de isquiotibiales sentado (3 min)
+        Sentado en el borde de la silla con una pierna estirada, inclinarse un poco hacia delante
+        [puntuacion 1: REF4_obj_flexibilidad]
+
+### Sabado (70 min)
+  CALENTAMIENTO
+    - Pedaleo sentado (8 min)
+        Sentado, mover las piernas como si se pedaleara, sin resistencia
+        [puntuacion 2: REF4_obj_resistencia]
+    - Movilidad articular sentado (5 min)
+        Circulos lentos de cuello, hombros, munecas y tobillos sentado en una silla
+        [puntuacion 1: REF4_obj_flexibilidad]
+  PRINCIPAL
+    - Aerobic de brazos sentado (10 min)
+        Golpes al aire y elevaciones de brazos alternas a ritmo continuo
+        [puntuacion 2: REF4_obj_resistencia]
+    - Bicicleta estatica (15 min)
+        Pedalear con resistencia suave a ritmo constante
+        [puntuacion 2: REF4_obj_resistencia]
+    - Caminar a paso ligero (15 min)
+        Caminar a un ritmo que cueste algo hablar (Borg 4-5)
+        [puntuacion 2: REF4_obj_resistencia]
+    - Extension de rodilla sentado (6 min, 3 x 10 rep)
+        Sentado, estirar una pierna hasta dejarla recta, mantener 2 s y bajar
+        [puntuacion 2: REF4_obj_fortalecimiento]
+  ESTIRAMIENTO
+    - Estiramiento de pecho y hombros (3 min)
+        Entrelazar las manos detras de la espalda y abrir el pecho
+        [puntuacion 1: REF4_obj_flexibilidad]
+    - Rotacion de tronco sentado (3 min)
+        Sentado, girar el tronco hacia un lado ayudandose del respaldo
+        [puntuacion 1: REF4_obj_flexibilidad]
+    - Respiracion diafragmatica (3 min)
+        Inspirar por la nariz hinchando el abdomen y espirar lento por la boca
+        [puntuacion 2: REF4_obj_resistencia]
+    - Estiramiento suave de cuello (2 min)
+        Inclinar la cabeza hacia cada hombro y mantener 15 s
+        [puntuacion 1: REF4_obj_flexibilidad]
+CLIPS> 

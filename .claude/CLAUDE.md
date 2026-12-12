@@ -1,12 +1,12 @@
 # Práctica 2 de IA: sistema basado en el conocimiento (SBC)
 
-Práctica de grupo (3 personas) de la asignatura de Inteligencia Artificial (UPC, curso 2026/27, 1Q). Toda la documentación y el código se escriben **en catalán**.
+Práctica de grupo (3 personas) de la asignatura de Inteligencia Artificial (UPC, curso 2026/27, 1Q). El informe final se escribe **en castellano** y en `.docx` (petición del grupo, D13); los comentarios del código y los `.md` también están en castellano.
 
 ## De qué va
 
 Un sistema experto que, a partir de los datos de una persona de **65 años o más** (edad, peso, altura, nivel de actividad, esfuerzo percibido en la escala de Borg, caídas, movilidad y enfermedades crónicas con su gravedad), genera un **programa semanal de ejercicio** de **3 a 7 sesiones de 30 a 90 minutos**. Cada sesión tiene calentamiento, parte principal y estiramientos, y cada ejercicio lleva series, repeticiones o minutos.
 
-El conocimiento experto se ha obtenido **entrevistando a un LLM** que hace de fisioterapeuta (NotebookLM con 5 documentos de referencia, contrastado con un segundo LLM). Las heurísticas que salen de esa entrevista se citan en las reglas con códigos (`AH1`…, `REF1`…).
+El conocimiento experto se ha obtenido **entrevistando a un LLM** que hace de fisioterapeuta (NotebookLM con 5 documentos de referencia, contrastado con un segundo LLM). Las reglas tienen códigos (`AH0`…`AH15` en la asociación, `REF1`…`REF14` en el refinamiento) y citan la heurística del experto de la que salen (`H1`…`H61`). La versión actual del código es la **v2**.
 
 Se sigue la metodología de ingeniería del conocimiento: **identificación → conceptualización → formalización → implementación → pruebas**. Cada fase es una sección del informe.
 
@@ -14,7 +14,7 @@ Se sigue la metodología de ingeniería del conocimiento: **identificación → 
 
 - **Protégé 5 (OWL)**: diseño y documentación de la ontología, en formato RDF/XML.
 - **CLIPS (COOL)**: motor de reglas. La ontología se traduce a `defclass` y `definstances`. Puede hacerse con owl2clips, pero su salida hay que corregirla a mano.
-- CLIPS **no está instalado** en esta máquina (`clips: not found`), así que aquí no se puede ejecutar el sistema.
+- CLIPS 6.30 está instalado en `/usr/bin/clips`: `sh pruebas/ejecutar.sh` ejecuta todos los casos. LibreOffice Writer está incompleto en esta máquina (no convierte `.docx` a PDF).
 
 ## Estructura del repositorio
 
@@ -23,9 +23,9 @@ Se sigue la metodología de ingeniería del conocimiento: **identificación → 
 | `plan/plan-practica-SBC.md` | Plan completo: fechas, prompt del experto, preguntas de la entrevista, roles, estructura del informe y checklist de la rúbrica. **Léelo si necesitas contexto de planificación.** |
 | `ontologia/` | `ontologia_practica2.rdf` (la ontología de Protégé), `README.md` (cómo construirla paso a paso), `protege-explicado.md` (conceptos de OWL/Protégé aplicados a la práctica) y `owlDoc/` (documentación HTML generada) |
 | `clips/` | `main.clp` (módulo MAIN y `deftemplate` intermedios), `ontologia.clp` (clases), `instancias.clp` (enfermedades, objetivos y catálogo de ejercicios), `reglas.clp` (funciones y módulos), `run.clp` (carga y ejecuta) |
-| `pruebas/` | `casoN.txt` (respuestas de entrada, una por línea) y `salidaN.txt` (salida original del programa) |
-| `experto/` | Registro de la entrevista con los LLM (`registro.md`) |
-| `informe/` | Documento final y `registro-decisiones.md` (registro de decisiones y avances para redactar el informe; añadir una entrada por decisión) |
+| `pruebas/` | `casoN.txt` (respuestas de entrada, una por línea), `salidaN.txt` (salida original del programa), `ejecutar.sh` (ejecuta todos los casos), `caso8a-c` (variantes de derivación con un solo motivo) y `v1/` (casos y salidas del prototipo v1) |
+| `experto/` | `Entrevista_experto_sintesis_conocimiento.md`: síntesis de la entrevista por bloques, con las heurísticas `H1`…`H61` que citan las reglas |
+| `informe/` | `informe-practica2.docx` (documento final; los huecos van como `[COMPLETAR: ...]`), `generador/` (script Node que lo genera, D13), `figuras/` (diagrama de la ontología) y `registro-decisiones.md` (registro de decisiones y avances para redactar el informe; añadir una entrada por decisión) |
 
 Ejecución (desde `clips/`): `(batch "run.clp")` en CLIPS, o `cat run.clp ../pruebas/caso1.txt | clips`. Orden de carga: `main → ontologia → instancias → reglas`.
 
@@ -41,11 +41,13 @@ PREGUNTAS → ABSTRACCION → ASOCIACION → FILTRADO → PUNTUACION → MONTAJE
  miento)     franja edad…) prioritarios                          Ejerc.Prescrito
 ```
 
-Ontología (clases): `Persona`, `Enfermedad` (sin subclases: el grupo es el atributo funcional `grupo_patologico` = `cardiorrespiratorio` | `metabolico` | `osteoarticular`; solo se crean subclases si tienen propiedades propias), `Padecimiento` (relación Persona–Enfermedad con su gravedad), `Objetivo`, `Ejercicio` (catálogo), `Programa`, `Sesion`, `EjercicioPrescrito`. Las relaciones clave son `beneficia_a`, `trabaja_objetivo`, `indicado_para` y `contraindicado_para`.
+Ontología (clases): `Persona`, `Enfermedad` (sin subclases: el grupo es el atributo funcional `grupo_patologico` = `cardiorrespiratorio` | `metabolico` | `osteoarticular`; solo se crean subclases si tienen propiedades propias), `Padecimiento` (relación Persona–Enfermedad con su gravedad), `Objetivo`, `Ejercicio` (catálogo) y su subclase `Actividad` (deportes y actividades; propiedad propia `en_grupo`), `Programa`, `Sesion`, `EjercicioPrescrito`. Las relaciones clave son `beneficia_a`, `trabaja_objetivo`, `indicado_para` y `contraindicado_para`.
 
 - **Conocimiento del dominio**: está en la ontología y sus instancias.
 - **Heurísticas**: están en las reglas.
-- **Conclusiones intermedias**: son `deftemplate` (`perfil`, `solucion`, `objetivo-prioritario`, `candidato`…), no clases de la ontología.
+- **Conclusiones intermedias**: son `deftemplate` (`perfil`, `solucion`, `objetivo-prioritario`, `bloque-principal`, `candidato`…), no clases de la ontología.
+- **Salidas posibles**: un programa (sesiones completas + días ligeros) o una derivación al médico (`solucion.opcion`).
+- **`ontologia/ontologia_practica2.rdf`** se ha generado desde `ontologia.clp` e `instancias.clp` (D11). Si se cambia la ontología, hay que cambiar los dos lados.
 
 ## Convenciones y restricciones
 

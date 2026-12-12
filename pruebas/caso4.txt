@@ -2,10 +2,12 @@
 165
 60
 sedentario
-8
+16
 0
 si
 no
+no
+0
 1
 1
 0

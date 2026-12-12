@@ -1,0 +1,175 @@
+         CLIPS (6.30 3/17/15)
+CLIPS> CLIPS> TRUE
+CLIPS> TRUE
+CLIPS> TRUE
+CLIPS> TRUE
+CLIPS> CLIPS> 
+=====================================================
+  Programa de ejercicio para personas mayores (v2)  
+=====================================================
+
+--- Datos personales ---
+Edad (anos) [65-120]: Altura (cm) [100-220]: Peso (kg) [30-250]: 
+--- Forma fisica ---
+Nivel de actividad fisica actual (sedentario moderado activo): Esfuerzo que nota al caminar 10 min a paso normal (Borg: 6 ninguno, 20 maximo) [6-20]: 
+--- Caidas y movilidad ---
+Caidas en los ultimos 12 meses [0-50]: Puede mover los brazos con normalidad? (si no): Puede ponerse de pie y dar unos pasos, aunque sea con ayuda? (si no): 
+--- Seguridad ---
+Ha tenido dolor en el pecho, mareos o perdidas de conocimiento al hacer esfuerzo? (si no): 
+--- Material e instalaciones que tiene (ademas de una silla) ---
+  1. pesas
+  2. banda_elastica
+  3. bicicleta_estatica
+  4. piscina
+Escriba el numero de cada uno que tenga, de uno en uno, y 0 para terminar.
+Opcion [0-4]: 
+--- Enfermedades ---
+  1. Hipertension arterial
+  2. Cardiopatia isquemica
+  3. EPOC
+  4. Diabetes tipo 2
+  5. Colesterol alto
+  6. Osteoporosis
+  7. Artrosis (rodilla o cadera)
+  8. Dolor lumbar cronico
+Escriba el numero de cada enfermedad que tenga, de una en una, y 0 para terminar.
+Enfermedad [0-8]:    Gravedad de Osteoporosis (0 controlada, 1 leve, 2 moderada, 3 grave o no controlada) [0-3]: Enfermedad [0-8]:    Gravedad de Dolor lumbar cronico (0 controlada, 1 leve, 2 moderada, 3 grave o no controlada) [0-3]: Enfermedad [0-8]: 
+=====================================================
+PERFIL ABSTRACTO
+  franja_edad: avanzada   tolerancia_esfuerzo: baja   imc: delgado
+  riesgo_caidas: alto   capacidad_funcional: baja   riesgo_clinico: alto
+  tolerancia_impacto: nula   perfil_fragilidad: fragil   estabilidad: inestable
+  grupos_patologicos: osteoarticular
+
+SOLUCION ABSTRACTA
+  opcion: programa   nivel: inicial   variedad: baja
+  dias/semana: 3 (3 completas de 30 min + 0 ligeras de 30 min)
+  esfuerzo objetivo: Borg 10-11 (escala 6-20)   intensidad maxima: 0
+  objetivos prioritarios:
+    equilibrio (peso 3) <- AH6 AH7-8_osteoporosis
+    fortalecimiento_muscular (peso 3) <- AH8 AH6 AH7-8_lumbalgia AH7-8_osteoporosis
+    flexibilidad (peso 3) <- AH8 AH7-8_lumbalgia AH7-8_osteoporosis AH9
+  parte principal (orden y % del tiempo): equilibrio 30% fortalecimiento_muscular 40% resistencia 30%
+
+EJERCICIOS DESCARTADOS
+    Golf (recorrido a pie): REF1 contraindicado para Osteoporosis
+    Baile en grupo: REF2 intensidad 1 > maxima 0
+    Tai chi adaptado: REF2 intensidad 1 > maxima 0
+    Aquagym: REF11 falta material: piscina
+    Natacion suave: REF2 intensidad 1 > maxima 0
+    Marcha nordica: REF2 intensidad 1 > maxima 0
+    Paseo: REF3 impacto bajo (tolerancia nula)
+    Rotacion de tronco sentado: REF1 contraindicado para Osteoporosis
+    Caminar talon-punta: REF2 intensidad 1 > maxima 0
+    Inclinaciones de tronco sentado: REF1 contraindicado para Osteoporosis
+    Pasos laterales junto a la encimera: REF3 impacto bajo (tolerancia nula)
+    Sentadilla con peso: REF1 contraindicado para Osteoporosis
+    Press de hombros con mancuernas ligeras: REF1 contraindicado para Osteoporosis
+    Flexiones contra la pared: REF2 intensidad 1 > maxima 0
+    Remo con banda elastica sentado: REF11 falta material: banda_elastica
+    Subir y bajar un escalon: REF1 contraindicado para Osteoporosis
+    Trote suave: REF1 contraindicado para Osteoporosis
+    Bicicleta estatica: REF2 intensidad 1 > maxima 0
+    Caminar a paso ligero: REF2 intensidad 1 > maxima 0
+    Caminar a ritmo suave: REF3 impacto bajo (tolerancia nula)
+    Marcha en el sitio con apoyo: REF3 impacto bajo (tolerancia nula)
+
+=====================================================
+PROGRAMA SEMANAL
+
+### Lunes (31 min)
+  CALENTAMIENTO
+    - Circulos de brazos sentado (4 min)
+        Circulos amplios con los brazos hacia delante y hacia atras
+        [puntuacion 4: REF4_obj_flexibilidad REF6]
+    - Respiracion diafragmatica (3 min)
+        Inspirar por la nariz hinchando el abdomen y espirar lento por la boca
+        [puntuacion 1: REF6]
+  PRINCIPAL
+    - Extension de cadera con apoyo (4 min, 1 x 10 rep)
+        De pie agarrado al respaldo de una silla, llevar una pierna recta hacia atras sin inclinar el tronco
+        [puntuacion 9: REF4_obj_equilibrio REF4_obj_fortalecimiento REF5_osteoporosis REF6]
+    - Elevacion de talones con apoyo (4 min, 1 x 12 rep)
+        De pie agarrado al respaldo de una silla, subir a puntillas y bajar despacio
+        [puntuacion 9: REF4_obj_equilibrio REF4_obj_fortalecimiento REF5_osteoporosis REF6]
+    - Sentarse y levantarse de la silla (4 min, 1 x 10 rep)
+        Levantarse de una silla sin usar los brazos (o con ellos si hace falta) y volver a sentarse despacio
+        [puntuacion 9: REF4_obj_equilibrio REF4_obj_fortalecimiento REF5_osteoporosis REF6]
+    - Aerobic de brazos sentado (6 min)
+        Golpes al aire y elevaciones de brazos alternas a ritmo continuo
+        [puntuacion 1: REF6]
+  ESTIRAMIENTO
+    - Estiramiento de isquiotibiales sentado (3 min)
+        Sentado en el borde de la silla con una pierna estirada, inclinarse un poco hacia delante
+        [puntuacion 6: REF4_obj_flexibilidad REF5_lumbalgia REF6]
+    - Estiramiento de cuadriceps con apoyo (3 min)
+        De pie agarrado a una silla, llevar el talon hacia el gluteo con ayuda de la mano o de una toalla
+        [puntuacion 4: REF4_obj_flexibilidad REF6]
+
+### Miercoles (31 min)
+  CALENTAMIENTO
+    - Movilidad articular sentado (5 min)
+        Circulos lentos de cuello, hombros, munecas y tobillos sentado en una silla
+        [puntuacion 4: REF4_obj_flexibilidad REF6]
+  PRINCIPAL
+    - Extension de cadera con apoyo (4 min, 1 x 10 rep)
+        De pie agarrado al respaldo de una silla, llevar una pierna recta hacia atras sin inclinar el tronco
+        [puntuacion 9: REF4_obj_equilibrio REF4_obj_fortalecimiento REF5_osteoporosis REF6]
+    - Elevacion de talones con apoyo (4 min, 1 x 12 rep)
+        De pie agarrado al respaldo de una silla, subir a puntillas y bajar despacio
+        [puntuacion 9: REF4_obj_equilibrio REF4_obj_fortalecimiento REF5_osteoporosis REF6]
+    - Sentarse y levantarse de la silla (4 min, 1 x 10 rep)
+        Levantarse de una silla sin usar los brazos (o con ellos si hace falta) y volver a sentarse despacio
+        [puntuacion 9: REF4_obj_equilibrio REF4_obj_fortalecimiento REF5_osteoporosis REF6]
+    - Elevacion lateral de pierna con apoyo (4 min, 1 x 10 rep)
+        De pie agarrado a una silla, separar una pierna hacia el lado y volver despacio
+        [puntuacion 7: REF4_obj_equilibrio REF4_obj_fortalecimiento REF6]
+    - Marcha sentado (5 min)
+        Sentado, levantar las rodillas alternativamente como si caminara, moviendo tambien los brazos
+        [puntuacion 1: REF6]
+  ESTIRAMIENTO
+    - Estiramiento de isquiotibiales sentado (3 min)
+        Sentado en el borde de la silla con una pierna estirada, inclinarse un poco hacia delante
+        [puntuacion 6: REF4_obj_flexibilidad REF5_lumbalgia REF6]
+    - Estiramiento suave de cuello (2 min)
+        Inclinar la cabeza hacia cada hombro y mantener 15 s
+        [puntuacion 4: REF4_obj_flexibilidad REF6]
+
+### Viernes (31 min)
+  CALENTAMIENTO
+    - Circulos de brazos sentado (4 min)
+        Circulos amplios con los brazos hacia delante y hacia atras
+        [puntuacion 4: REF4_obj_flexibilidad REF6]
+    - Respiracion diafragmatica (3 min)
+        Inspirar por la nariz hinchando el abdomen y espirar lento por la boca
+        [puntuacion 1: REF6]
+  PRINCIPAL
+    - Extension de cadera con apoyo (4 min, 1 x 10 rep)
+        De pie agarrado al respaldo de una silla, llevar una pierna recta hacia atras sin inclinar el tronco
+        [puntuacion 9: REF4_obj_equilibrio REF4_obj_fortalecimiento REF5_osteoporosis REF6]
+    - Elevacion frontal de brazos sentado (4 min, 1 x 10 rep)
+        Sentado, subir los brazos estirados por delante hasta la altura de los hombros y bajar despacio
+        [puntuacion 7: REF4_obj_fortalecimiento REF4_obj_flexibilidad REF6]
+    - Elevacion de talones con apoyo (4 min, 1 x 12 rep)
+        De pie agarrado al respaldo de una silla, subir a puntillas y bajar despacio
+        [puntuacion 9: REF4_obj_equilibrio REF4_obj_fortalecimiento REF5_osteoporosis REF6]
+    - Pedaleo sentado (6 min)
+        Sentado, mover las piernas como si se pedaleara, sin resistencia
+        [puntuacion 1: REF6]
+  ESTIRAMIENTO
+    - Estiramiento de gemelos en la pared (3 min)
+        Manos en la pared, una pierna atras con el talon en el suelo
+        [puntuacion 4: REF4_obj_flexibilidad REF6]
+    - Estiramiento de pecho y hombros (3 min)
+        Entrelazar las manos detras de la espalda y abrir el pecho
+        [puntuacion 4: REF4_obj_flexibilidad REF6]
+
+=====================================================
+AVISOS PERSONALES
+  - En la parte principal el esfuerzo debe notarse entre 10 y 11 (escala de Borg 6-20). Si nota mas, baje el ritmo.
+  - Osteoporosis: No doble ni gire la espalda cargando peso. Evite saltos y golpes.
+  - Dolor lumbar cronico: Mantenga la espalda recta y no haga movimientos bruscos.
+  - Haga los ejercicios de pie junto a una silla estable o una encimera, mejor acompanado.
+  - Le conviene un grupo de ejercicio con monitor o de prevencion de caidas.
+  - Revise el programa dentro de 8 semanas, o antes si tiene una caida, un ingreso o un cambio de medicacion.
+CLIPS> 

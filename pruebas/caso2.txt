@@ -2,11 +2,14 @@
 155
 52
 moderado
-6
+14
 1
 si
 si
-5
+no
+2
+0
+6
 2
 0
 (exit)

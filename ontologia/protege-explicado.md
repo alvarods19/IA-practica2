@@ -1,5 +1,7 @@
 # Protégé y ontologías, explicado con nuestra práctica
 
+> **Aviso (2026-12-12):** este documento describe la **v1**. La v2 cambia la ontología y las reglas (subclase `Actividad`, material, Borg 6-20, derivación, días ligeros, bloques de la parte principal...). Los cambios están en `informe/registro-decisiones.md` (D2-D11) y el `.rdf` actual se genera desde los `.clp`.
+
 Este documento explica qué es una ontología, cómo funciona Protégé y qué significa cada cosa que hemos creado en [ontologia_practica2.rdf](ontologia_practica2.rdf). Todo se explica con ejemplos de la práctica: el sistema que genera programas de ejercicio para personas de 65 años o más.
 
 Los pasos concretos para construir la ontología están en [README.md](README.md). Aquí está el *por qué* de cada paso.

@@ -1,5 +1,7 @@
 # CLIPS explicado con nuestra práctica
 
+> **Aviso (2026-12-12):** este documento describe la **v1**. La v2 cambia la ontología y las reglas (subclase `Actividad`, material, Borg 6-20, derivación, días ligeros, bloques de la parte principal...). Los cambios están en `informe/registro-decisiones.md` (D2-D11) y el `.rdf` actual se genera desde los `.clp`.
+
 Este documento explica cómo ejecutar y probar el sistema en CLIPS y cómo funciona por dentro, con el caso 1 como ejemplo. La explicación detallada de cada fichero, función y regla está en [codigo-explicado.md](codigo-explicado.md).
 
 ---

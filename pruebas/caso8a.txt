@@ -1,0 +1,12 @@
+79
+170
+75
+sedentario
+13
+0
+si
+si
+si
+0
+0
+(exit)

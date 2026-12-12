@@ -1,5 +1,7 @@
 # Ontología v1: cómo crearla en Protégé 5
 
+> **Aviso (2026-12-12):** este documento describe la **v1**. La v2 cambia la ontología y las reglas (subclase `Actividad`, material, Borg 6-20, derivación, días ligeros, bloques de la parte principal...). Los cambios están en `informe/registro-decisiones.md` (D2-D11) y el `.rdf` actual se genera desde los `.clp`.
+
 Esta guía construye en Protégé 5.6 (OWL) la misma ontología que está traducida a CLIPS en [clips/ontologia.clp](../clips/ontologia.clp) y [clips/instancias.clp](../clips/instancias.clp). Los nombres de clases y propiedades tienen que coincidir **exactamente**, porque las reglas los usan.
 
 Es la v1 del prototipo: lo justo para que el sistema funcione de punta a punta. Al final hay una lista de lo que queda para la v2.

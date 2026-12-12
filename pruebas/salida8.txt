@@ -1,0 +1,58 @@
+         CLIPS (6.30 3/17/15)
+CLIPS> CLIPS> TRUE
+CLIPS> TRUE
+CLIPS> TRUE
+CLIPS> TRUE
+CLIPS> CLIPS> 
+=====================================================
+  Programa de ejercicio para personas mayores (v2)  
+=====================================================
+
+--- Datos personales ---
+Edad (anos) [65-120]: Altura (cm) [100-220]: Peso (kg) [30-250]: 
+--- Forma fisica ---
+Nivel de actividad fisica actual (sedentario moderado activo): Esfuerzo que nota al caminar 10 min a paso normal (Borg: 6 ninguno, 20 maximo) [6-20]: 
+--- Caidas y movilidad ---
+Caidas en los ultimos 12 meses [0-50]: Puede mover los brazos con normalidad? (si no): Puede ponerse de pie y dar unos pasos, aunque sea con ayuda? (si no): 
+--- Seguridad ---
+Ha tenido dolor en el pecho, mareos o perdidas de conocimiento al hacer esfuerzo? (si no): 
+--- Material e instalaciones que tiene (ademas de una silla) ---
+  1. pesas
+  2. banda_elastica
+  3. bicicleta_estatica
+  4. piscina
+Escriba el numero de cada uno que tenga, de uno en uno, y 0 para terminar.
+Opcion [0-4]: 
+--- Enfermedades ---
+  1. Hipertension arterial
+  2. Cardiopatia isquemica
+  3. EPOC
+  4. Diabetes tipo 2
+  5. Colesterol alto
+  6. Osteoporosis
+  7. Artrosis (rodilla o cadera)
+  8. Dolor lumbar cronico
+Escriba el numero de cada enfermedad que tenga, de una en una, y 0 para terminar.
+Enfermedad [0-8]:    Gravedad de Cardiopatia isquemica (0 controlada, 1 leve, 2 moderada, 3 grave o no controlada) [0-3]: Enfermedad [0-8]:    Gravedad de Diabetes tipo 2 (0 controlada, 1 leve, 2 moderada, 3 grave o no controlada) [0-3]: Enfermedad [0-8]: 
+=====================================================
+PERFIL ABSTRACTO
+  franja_edad: avanzada   tolerancia_esfuerzo: muy_baja   imc: sobrepeso
+  riesgo_caidas: alto   capacidad_funcional: baja   riesgo_clinico: alto
+  tolerancia_impacto: baja   perfil_fragilidad: pre_fragil   estabilidad: inestable
+  grupos_patologicos: cardiorrespiratorio metabolico
+
+SOLUCION ABSTRACTA
+  opcion: derivar
+
+=====================================================
+NO SE GENERA PROGRAMA: CONSULTE A SU MEDICO
+Motivos:
+  - H1 sintomas de alarma con el esfuerzo
+  - H2 enfermedad grave o no controlada: Cardiopatia isquemica
+  - H20 capacidad muy baja: caminar 10 min le cuesta un esfuerzo casi maximo
+
+Mientras tanto:
+  - Mantenga sus actividades de cada dia (asearse, vestirse, moverse por casa) sin forzar.
+  - Evite los esfuerzos que le den falta de aire, dolor en el pecho o mareo.
+  - Lleve este resultado a su medico; con su valoracion se puede generar el programa.
+CLIPS> 

@@ -1,5 +1,7 @@
 # El código CLIPS explicado, fichero a fichero
 
+> **Aviso (2026-12-12):** este documento describe la **v1**. La v2 cambia la ontología y las reglas (subclase `Actividad`, material, Borg 6-20, derivación, días ligeros, bloques de la parte principal...). Los cambios están en `informe/registro-decisiones.md` (D2-D11) y el `.rdf` actual se genera desde los `.clp`.
+
 Este documento explica qué hace cada fichero de `clips/` y cada parte de su código: las plantillas, las clases, las instancias, las funciones y todas las reglas. Cómo se ejecuta y se prueba está en [clips-explicado.md](clips-explicado.md).
 
 Los ejemplos usan el **caso 1** ([caso1.txt](../pruebas/caso1.txt)): una persona de 70 años, 160 cm y 78 kg, sedentaria, con Borg 5, sin caídas, con movilidad completa y con hipertensión y diabetes leves.

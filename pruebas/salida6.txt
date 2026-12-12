@@ -1,0 +1,233 @@
+         CLIPS (6.30 3/17/15)
+CLIPS> CLIPS> TRUE
+CLIPS> TRUE
+CLIPS> TRUE
+CLIPS> TRUE
+CLIPS> CLIPS> 
+=====================================================
+  Programa de ejercicio para personas mayores (v2)  
+=====================================================
+
+--- Datos personales ---
+Edad (anos) [65-120]: Altura (cm) [100-220]: Peso (kg) [30-250]: 
+--- Forma fisica ---
+Nivel de actividad fisica actual (sedentario moderado activo): Esfuerzo que nota al caminar 10 min a paso normal (Borg: 6 ninguno, 20 maximo) [6-20]: 
+--- Caidas y movilidad ---
+Caidas en los ultimos 12 meses [0-50]: Puede mover los brazos con normalidad? (si no): Puede ponerse de pie y dar unos pasos, aunque sea con ayuda? (si no): 
+--- Seguridad ---
+Ha tenido dolor en el pecho, mareos o perdidas de conocimiento al hacer esfuerzo? (si no): 
+--- Material e instalaciones que tiene (ademas de una silla) ---
+  1. pesas
+  2. banda_elastica
+  3. bicicleta_estatica
+  4. piscina
+Escriba el numero de cada uno que tenga, de uno en uno, y 0 para terminar.
+Opcion [0-4]: Opcion [0-4]: 
+--- Enfermedades ---
+  1. Hipertension arterial
+  2. Cardiopatia isquemica
+  3. EPOC
+  4. Diabetes tipo 2
+  5. Colesterol alto
+  6. Osteoporosis
+  7. Artrosis (rodilla o cadera)
+  8. Dolor lumbar cronico
+Escriba el numero de cada enfermedad que tenga, de una en una, y 0 para terminar.
+Enfermedad [0-8]:    Gravedad de Diabetes tipo 2 (0 controlada, 1 leve, 2 moderada, 3 grave o no controlada) [0-3]: Enfermedad [0-8]:    Gravedad de Colesterol alto (0 controlada, 1 leve, 2 moderada, 3 grave o no controlada) [0-3]: Enfermedad [0-8]: 
+=====================================================
+PERFIL ABSTRACTO
+  franja_edad: joven   tolerancia_esfuerzo: media   imc: obesidad
+  riesgo_caidas: bajo   capacidad_funcional: media   riesgo_clinico: medio
+  tolerancia_impacto: baja   perfil_fragilidad: no_fragil   estabilidad: estable
+  grupos_patologicos: metabolico
+
+SOLUCION ABSTRACTA
+  opcion: programa   nivel: mejora   variedad: alta
+  dias/semana: 6 (4 completas de 45 min + 2 ligeras de 30 min)
+  esfuerzo objetivo: Borg 12-13 (escala 6-20)   intensidad maxima: 1
+  objetivos prioritarios:
+    fortalecimiento_muscular (peso 3) <- AH7-8_diabetes
+    resistencia (peso 3) <- AH7 AH7-8_colesterol AH7-8_diabetes
+    flexibilidad (peso 1) <- AH9
+  parte principal (orden y % del tiempo): equilibrio 15% fortalecimiento_muscular 25% resistencia 60%
+
+EJERCICIOS DESCARTADOS
+    Aquagym: REF11 falta material: piscina
+    Natacion suave: REF11 falta material: piscina
+    Sentadilla con peso: REF2 intensidad 2 > maxima 1
+    Press de hombros con mancuernas ligeras: REF11 falta material: pesas
+    Remo con banda elastica sentado: REF11 falta material: banda_elastica
+    Subir y bajar un escalon: REF2 intensidad 2 > maxima 1
+    Trote suave: REF2 intensidad 2 > maxima 1
+
+=====================================================
+PROGRAMA SEMANAL
+
+### Lunes (46 min)
+  CALENTAMIENTO
+    - Caminar a ritmo suave (7 min)
+        Caminar a un ritmo que permita hablar sin esfuerzo
+        [puntuacion 7: REF4_obj_resistencia REF5_diabetes REF5_colesterol]
+  PRINCIPAL
+    - Sentarse y levantarse de la silla (4 min, 2 x 10 rep)
+        Levantarse de una silla sin usar los brazos (o con ellos si hace falta) y volver a sentarse despacio
+        [puntuacion 5: REF4_obj_fortalecimiento REF5_diabetes]
+    - Elevacion lateral de pierna con apoyo (4 min, 2 x 10 rep)
+        De pie agarrado a una silla, separar una pierna hacia el lado y volver despacio
+        [puntuacion 3: REF4_obj_fortalecimiento]
+    - Elevacion frontal de brazos sentado (4 min, 2 x 10 rep)
+        Sentado, subir los brazos estirados por delante hasta la altura de los hombros y bajar despacio
+        [puntuacion 4: REF4_obj_fortalecimiento REF4_obj_flexibilidad]
+    - Flexiones contra la pared (4 min, 2 x 10 rep)
+        De pie frente a la pared, flexionar los codos acercando el pecho y empujar
+        [puntuacion 4: REF4_obj_fortalecimiento REF6]
+    - Caminar a paso ligero (15 min)
+        Caminar a un ritmo que cueste algo hablar
+        [puntuacion 8: REF4_obj_resistencia REF5_diabetes REF5_colesterol REF6]
+  ESTIRAMIENTO
+    - Respiracion diafragmatica (3 min)
+        Inspirar por la nariz hinchando el abdomen y espirar lento por la boca
+        [puntuacion 3: REF4_obj_resistencia]
+    - Estiramiento de cuadriceps con apoyo (3 min)
+        De pie agarrado a una silla, llevar el talon hacia el gluteo con ayuda de la mano o de una toalla
+        [puntuacion 1: REF4_obj_flexibilidad]
+    - Estiramiento suave de cuello (2 min)
+        Inclinar la cabeza hacia cada hombro y mantener 15 s
+        [puntuacion 1: REF4_obj_flexibilidad]
+
+### Martes (47 min)
+  CALENTAMIENTO
+    - Pedaleo sentado (7 min)
+        Sentado, mover las piernas como si se pedaleara, sin resistencia
+        [puntuacion 5: REF4_obj_resistencia REF5_diabetes]
+  PRINCIPAL
+    - Extension de cadera con apoyo (4 min, 2 x 10 rep)
+        De pie agarrado al respaldo de una silla, llevar una pierna recta hacia atras sin inclinar el tronco
+        [puntuacion 3: REF4_obj_fortalecimiento]
+    - Elevacion de talones con apoyo (4 min, 2 x 12 rep)
+        De pie agarrado al respaldo de una silla, subir a puntillas y bajar despacio
+        [puntuacion 3: REF4_obj_fortalecimiento]
+    - Flexion de codos (biceps) (4 min, 2 x 12 rep)
+        Sentado, doblar los codos subiendo una botella de agua o una mancuerna ligera hacia el hombro
+        [puntuacion 3: REF4_obj_fortalecimiento]
+    - Elevacion lateral de brazos sentado (4 min, 2 x 10 rep)
+        Sentado, subir los brazos hacia los lados hasta la altura de los hombros, con una botella de agua en cada mano
+        [puntuacion 3: REF4_obj_fortalecimiento]
+    - Bicicleta estatica (15 min)
+        Pedalear con resistencia suave a ritmo constante
+        [puntuacion 6: REF4_obj_resistencia REF5_diabetes REF6]
+  ESTIRAMIENTO
+    - Estiramiento de gemelos en la pared (3 min)
+        Manos en la pared, una pierna atras con el talon en el suelo
+        [puntuacion 1: REF4_obj_flexibilidad]
+    - Estiramiento de isquiotibiales sentado (3 min)
+        Sentado en el borde de la silla con una pierna estirada, inclinarse un poco hacia delante
+        [puntuacion 1: REF4_obj_flexibilidad]
+    - Estiramiento de pecho y hombros (3 min)
+        Entrelazar las manos detras de la espalda y abrir el pecho
+        [puntuacion 1: REF4_obj_flexibilidad]
+
+### Miercoles (30 min, dia ligero)
+  CALENTAMIENTO
+    - Caminar a ritmo suave (5 min)
+        Caminar a un ritmo que permita hablar sin esfuerzo
+        [puntuacion 7: REF4_obj_resistencia REF5_diabetes REF5_colesterol]
+  PRINCIPAL
+    - Paseo (20 min, actividad)
+        Paseo por terreno llano a un ritmo que permita hablar
+        [puntuacion 7: REF4_obj_resistencia REF5_diabetes REF5_colesterol]
+  ESTIRAMIENTO
+    - Estiramiento de brazos por detras (2 min)
+        Llevar una mano a la espalda por encima del hombro y empujar suave el codo con la otra mano
+        [puntuacion 1: REF4_obj_flexibilidad]
+    - Rotacion de tronco sentado (3 min)
+        Sentado, girar el tronco hacia un lado ayudandose del respaldo
+        [puntuacion 1: REF4_obj_flexibilidad]
+
+### Jueves (45 min)
+  CALENTAMIENTO
+    - Marcha sentado (5 min)
+        Sentado, levantar las rodillas alternativamente como si caminara, moviendo tambien los brazos
+        [puntuacion 3: REF4_obj_resistencia]
+    - Marcha en el sitio con apoyo (5 min)
+        Levantar las rodillas alternativamente, con una mano en el respaldo de una silla
+        [puntuacion 3: REF4_obj_resistencia]
+  PRINCIPAL
+    - Pasos laterales junto a la encimera (5 min)
+        Agarrado a una encimera, dar pasos hacia un lado y volver
+        [puntuacion 3: REF4_obj_resistencia]
+    - Extension de rodilla sentado (4 min, 2 x 10 rep)
+        Sentado, estirar una pierna hasta dejarla recta, mantener 2 s y bajar
+        [puntuacion 3: REF4_obj_fortalecimiento]
+    - Extension de codos (triceps) (4 min, 2 x 10 rep)
+        Sentado, con los codos pegados al cuerpo, estirar los brazos hacia atras con una botella en cada mano
+        [puntuacion 3: REF4_obj_fortalecimiento]
+    - Aerobic de brazos sentado (10 min)
+        Golpes al aire y elevaciones de brazos alternas a ritmo continuo
+        [puntuacion 5: REF4_obj_resistencia REF5_diabetes]
+    - Caminar a paso ligero (6 min)
+        Caminar a un ritmo que cueste algo hablar
+        [puntuacion 8: REF4_obj_resistencia REF5_diabetes REF5_colesterol REF6]
+  ESTIRAMIENTO
+    - Respiracion diafragmatica (3 min)
+        Inspirar por la nariz hinchando el abdomen y espirar lento por la boca
+        [puntuacion 3: REF4_obj_resistencia]
+    - Estiramiento de cuadriceps con apoyo (3 min)
+        De pie agarrado a una silla, llevar el talon hacia el gluteo con ayuda de la mano o de una toalla
+        [puntuacion 1: REF4_obj_flexibilidad]
+
+### Sabado (46 min)
+  CALENTAMIENTO
+    - Pedaleo sentado (7 min)
+        Sentado, mover las piernas como si se pedaleara, sin resistencia
+        [puntuacion 5: REF4_obj_resistencia REF5_diabetes]
+  PRINCIPAL
+    - Sentarse y levantarse de la silla (4 min, 2 x 10 rep)
+        Levantarse de una silla sin usar los brazos (o con ellos si hace falta) y volver a sentarse despacio
+        [puntuacion 5: REF4_obj_fortalecimiento REF5_diabetes]
+    - Elevacion lateral de pierna con apoyo (4 min, 2 x 10 rep)
+        De pie agarrado a una silla, separar una pierna hacia el lado y volver despacio
+        [puntuacion 3: REF4_obj_fortalecimiento]
+    - Elevacion frontal de brazos sentado (4 min, 2 x 10 rep)
+        Sentado, subir los brazos estirados por delante hasta la altura de los hombros y bajar despacio
+        [puntuacion 4: REF4_obj_fortalecimiento REF4_obj_flexibilidad]
+    - Flexiones contra la pared (4 min, 2 x 10 rep)
+        De pie frente a la pared, flexionar los codos acercando el pecho y empujar
+        [puntuacion 4: REF4_obj_fortalecimiento REF6]
+    - Bicicleta estatica (15 min)
+        Pedalear con resistencia suave a ritmo constante
+        [puntuacion 6: REF4_obj_resistencia REF5_diabetes REF6]
+  ESTIRAMIENTO
+    - Estiramiento suave de cuello (2 min)
+        Inclinar la cabeza hacia cada hombro y mantener 15 s
+        [puntuacion 1: REF4_obj_flexibilidad]
+    - Estiramiento de gemelos en la pared (3 min)
+        Manos en la pared, una pierna atras con el talon en el suelo
+        [puntuacion 1: REF4_obj_flexibilidad]
+    - Estiramiento de isquiotibiales sentado (3 min)
+        Sentado en el borde de la silla con una pierna estirada, inclinarse un poco hacia delante
+        [puntuacion 1: REF4_obj_flexibilidad]
+
+### Domingo (30 min, dia ligero)
+  CALENTAMIENTO
+    - Circulos de brazos sentado (4 min)
+        Circulos amplios con los brazos hacia delante y hacia atras
+        [puntuacion 1: REF4_obj_flexibilidad]
+    - Respiracion diafragmatica (3 min)
+        Inspirar por la nariz hinchando el abdomen y espirar lento por la boca
+        [puntuacion 3: REF4_obj_resistencia]
+  PRINCIPAL
+    - Gimnasia en silla en grupo (20 min, actividad en grupo)
+        Clase en grupo sentados en una silla: movilidad, brazos y ritmo suave
+        [puntuacion 6: REF4_obj_fortalecimiento REF4_obj_resistencia]
+  ESTIRAMIENTO
+    - Estiramiento de pecho y hombros (3 min)
+        Entrelazar las manos detras de la espalda y abrir el pecho
+        [puntuacion 1: REF4_obj_flexibilidad]
+
+=====================================================
+AVISOS PERSONALES
+  - En la parte principal el esfuerzo debe notarse entre 12 y 13 (escala de Borg 6-20). Si nota mas, baje el ritmo.
+  - Diabetes tipo 2: Mida la glucosa antes: con menos de 100 tome algo de azucar; con mas de 250 no haga la sesion. Revise sus pies.
+  - Revise el programa dentro de 12 semanas, o antes si tiene una caida, un ingreso o un cambio de medicacion.
+CLIPS> 
