@@ -19,7 +19,8 @@ Aquí anotamos las decisiones de diseño y los avances a medida que los hacemos,
 | D11 | 2026-12-12 | Juegos de prueba de la v2 (8 casos) y `.rdf` generado desde los `.clp` | Pruebas / formalización | aplicado (salidas validadas con CLIPS 6.30) |
 | D12 | 2026-12-12 | REF15: sin actividades adaptadas sentado para personas capaces | Implementación (refinamiento) / pruebas | aplicado |
 | D13 | 2026-12-12 | Informe final en castellano y en `.docx` | Informe | aplicado (faltan los huecos) |
-| D14 | 2026-12-18 | Dos casos límite con sesiones incompletas (detectados al preparar la entrevista) | Pruebas | abierto |
+| D14 | 2026-12-13 | Segunda versión del informe: estilo formal y estructura según la rúbrica | Informe | aplicado (pendiente de revisión del grupo) |
+| D15 | 2026-12-18 | Dos casos límite con sesiones incompletas (detectados al preparar la entrevista) | Pruebas | abierto |
 
 ---
 
@@ -357,7 +358,37 @@ Tampoco se deriva a una persona que no puede ponerse de pie si no hay ningún ot
 
 ---
 
-## D14. Dos casos límite con sesiones incompletas
+## D14. Segunda versión del informe: estilo formal y estructura según la rúbrica
+
+- **Fecha:** 2026-12-13
+- **Fase:** informe (secciones 1 a 4; retoques en 5 a 7 y anexos)
+- **Estado:** aplicado; pendiente de que el grupo elija entre la v1 y la v2 del informe
+
+**Contexto.** Al revisar `informe-practica2.docx` se vio que en varias partes parecía un análisis intermedio y no un informe formal: títulos con forma de frase («Adquisición del conocimiento: entrevista al experto», «Resolución informal: un ejemplo», «Qué funciona»), paréntesis redundantes o que explicaban de más, objetivos que en realidad eran requisitos (preguntar solo lo necesario), una construcción de la ontología que describía cómo usar Protégé en vez de justificar el diseño, una tabla de correspondencia subproblema → método → módulo que no aportaba nada y demasiadas tablas en la sección 4. Se contrastó con la rúbrica de *Elaboración de informes* (organización en tres partes, frases cortas, figuras que ayudan sin sobrar) y con las de identificación, conceptualización y formalización.
+
+**Decisión.** Se hace una segunda versión aparte, `informe/informe-practica2-v2.docx`, generada por `informe/generador-v2/`. La v1 no se toca.
+- Títulos como sustantivos, sin dos puntos (p. ej. 3.6 *Datos de entrada*, 3.8 *Proceso de resolución*, 4.5 *Método de resolución*, 7.3 *Trabajo futuro*).
+- Introducción: la estructura del documento pasa a ser un párrafo (sin el apartado 1.1) que sigue el esquema planteamiento → solución → resultados.
+- Identificación: 2.4 *Objetivos del sistema* (objetivos y salidas) y 2.5 nuevo *Restricciones y requisitos* (restricciones del enunciado y requisitos de calidad: pocas preguntas, prudencia, explicabilidad, extensibilidad).
+- Conceptualización reordenada: adquisición (texto en lugar de la tabla de rondas), conceptos (se añaden riesgo de caídas y fragilidad), heurísticas, alcance (lista y texto en lugar de tabla), descomposición en subproblemas (figura nueva y un párrafo por subproblema), datos de entrada (por bloques, sin la tabla «para qué se usa»), metodología y proceso de resolución informal general, con el ejemplo de JP1 al final.
+- Formalización: 4.1 justifica el diseño (selección de clases, jerarquía, relaciones, atributos, proceso) e incorpora la antigua 4.5; el esquema del método es una figura que muestra en qué etapa se resuelve cada subproblema (sustituye la tabla de 4.7); la asociación y las decisiones del experto pasan de tabla a texto y lista. Se mantienen las tablas de clases, instancias y abstracción.
+- Implementación: figura de los módulos en 5.3, que relaciona módulo, etapa y estructuras producidas.
+- Tres figuras nuevas en `informe/figuras/` (`descomposicion`, `clasificacion-heuristica`, `modulos`, en `.svg` y `.png`), generadas por `generador-v2/figuras.js`.
+- Las rutas del generador son relativas al repositorio (la v1 usaba `/home/alvaro/...`).
+
+**Alternativas.** Corregir directamente la v1: se descartó para que el grupo pueda comparar las dos versiones.
+
+**Cómo se regenera.** `cd informe/generador-v2 && npm install docx @resvg/resvg-js && node figuras.js && node build.js`.
+
+**Pendiente.**
+- [ ] Revisar la paginación y el tamaño de las figuras en Word (no se ha podido convertir a PDF en esta máquina).
+- [ ] Decidir qué versión se entrega y completar sus huecos.
+
+**Para el informe.** No afecta al contenido técnico; solo a la redacción y la estructura.
+
+---
+
+## D15. Dos casos límite con sesiones incompletas
 
 - **Fecha:** 2026-12-18
 - **Fase:** pruebas
