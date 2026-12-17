@@ -2,6 +2,8 @@
 
 Para el grupo, antes de la entrega presencial (16-18 de diciembre). Está basado en el código de la v2 tal como se entregó y se ha comprobado ejecutándolo con CLIPS 6.30 el 17 de diciembre: los 11 casos de `pruebas/` dan exactamente las salidas guardadas.
 
+Las reglas de clasificación (cómo escribirlas a mano) y el efecto de cada tipo de cambio están en un segundo documento: [reglas-y-cambios.md](reglas-y-cambios.md).
+
 Contenido:
 1. [Lista de comprobación antes de entrar](#1-lista-de-comprobación-antes-de-entrar)
 2. [Presentación inicial (3-4 min)](#2-presentación-inicial-3-4-min)
