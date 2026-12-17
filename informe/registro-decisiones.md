@@ -19,6 +19,7 @@ Aquí anotamos las decisiones de diseño y los avances a medida que los hacemos,
 | D11 | 2026-12-12 | Juegos de prueba de la v2 (8 casos) y `.rdf` generado desde los `.clp` | Pruebas / formalización | aplicado (salidas validadas con CLIPS 6.30) |
 | D12 | 2026-12-12 | REF15: sin actividades adaptadas sentado para personas capaces | Implementación (refinamiento) / pruebas | aplicado |
 | D13 | 2026-12-12 | Informe final en castellano y en `.docx` | Informe | aplicado (faltan los huecos) |
+| D14 | 2026-12-18 | Dos casos límite con sesiones incompletas (detectados al preparar la entrevista) | Pruebas | abierto |
 
 ---
 
@@ -353,3 +354,24 @@ Tampoco se deriva a una persona que no puede ponerse de pie si no hay ningún ot
 - [ ] Completar los huecos.
 - [ ] Al abrirlo en Word, aceptar la actualización de campos para que se genere el índice.
 - [ ] Revisar la paginación (no se ha podido convertir a PDF en esta máquina porque la instalación de LibreOffice Writer está incompleta).
+
+---
+
+## D14. Dos casos límite con sesiones incompletas
+
+- **Fecha:** 2026-12-18
+- **Fase:** pruebas
+- **Estado:** abierto (no se cambia el código entregado; se explica en la entrevista)
+
+**Contexto.** Al preparar la entrevista (`plan/preparacion-entrevista.md`) se probaron con CLIPS 6.30 casos que no están en los juegos de prueba. Los 11 casos de `pruebas/` siguen dando exactamente las salidas guardadas, pero dos casos límite dan sesiones incompletas. El propio sistema lo detecta y lo avisa (comprobaciones de REF10 en la salida).
+
+1. **Sin movilidad en brazos ni piernas** (80 años, sedentaria, Borg 14, hipertensión leve, responde `no` a las dos preguntas de movilidad). REF3 descarta 30 ejercicios porque exigen mover alguna zona, y las tres sesiones duran 15 min en vez de 40: "AVISO: la sesion dura 15 min y deberia durar 40 +-5".
+2. **Día ligero sin actividad** (70 años, activo, Borg 10, IMC 31, osteoporosis grave, sin piscina). No hay ninguna actividad de intensidad 0 admisible: el paseo cae por el impacto (tolerancia nula), el aquagym por la piscina (REF11) y la gimnasia en silla por REF15 (capacidad alta y estable). El sábado ligero dura 23 min y no tiene parte principal: "AVISO: falta alguna fase".
+
+**Opciones.**
+- Caso 1: una regla `AH0` que derive si la persona no puede mover ninguna zona (H20: el experto la derivaría).
+- Caso 2: añadir al catálogo una actividad suave sin impacto ni material, o no aplicar REF15 cuando `tolerancia_impacto` es `nula`.
+
+**Decisión.** De momento no se toca el código: el informe y las salidas ya se entregaron con esta versión. Se reconocen como limitaciones si salen en la entrevista.
+
+**Para el informe.** Si se hace una revisión, ponerlas en las limitaciones de las conclusiones. El caso 2 es un ejemplo de lo que avisa el profesor: con pocas instancias, la combinación de filtros puede dejar vacía una fase.
